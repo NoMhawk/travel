@@ -166,6 +166,9 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .card-photo { padding: 0; overflow: hidden; }
 .card-photo img { width: 100%; height: 200px; object-fit: cover; display: block; }
 .card-photo .card-body { padding: 16px 20px 18px; }
+/* Cards whose photo opens the full-size original and whose text opens the guide */
+div.card-photo:hover { border-color: var(--green); }
+a.card-body { display: block; color: inherit; text-decoration: none; }
 
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 16px 0; }
 .gallery img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; display: block; }
