@@ -185,3 +185,26 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .trip-group { margin-top: 28px; }
 .trip-nav { margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,.12); }
 .route-steps li { margin-bottom: 6px; }
+
+/* Build your own trip (Dec 2026) */
+.builder-bar { background: #eef3ee; border-left: 4px solid #2f4a3a; padding: 12px 16px; margin: 20px 0; border-radius: 4px; }
+.builder-bar p { margin: 4px 0; }
+.builder-actions button, .add-day, .remove-day, .shared-note button, .see-trip {
+  font: inherit; font-size: 0.9rem; border: 1px solid #2f4a3a; background: #fff; color: #2f4a3a;
+  border-radius: 999px; padding: 5px 14px; cursor: pointer; text-decoration: none; display: inline-block; margin: 2px 0;
+}
+.see-trip, .builder-actions button:hover, .add-day:hover { background: #2f4a3a; color: #fff; }
+.add-day { margin: 0 0 10px; }
+.add-day.added { background: #2f4a3a; color: #fff; }
+.remove-day { margin: 0 0 10px; border-color: #a33; color: #a33; }
+.clear-trip { border-color: #a33 !important; color: #a33 !important; }
+.my-trip-link { font-weight: 600; }
+.trip-block { margin: 32px 0; padding-top: 8px; border-top: 2px solid rgba(0,0,0,.1); }
+.trip-block .leg { background: #f6f1e6; padding: 8px 12px; border-radius: 4px; }
+.trip-more { margin-top: 8px; }
+.empty-trip { background: #f6f1e6; padding: 16px; border-radius: 4px; }
+@media print {
+  .site-header, .site-footer, .hero-photo, .builder-bar, .add-day, .remove-day, #my-trip-tools button, .ad-note { display: none !important; }
+  .day { break-inside: avoid; }
+  .trip-block { break-before: auto; }
+}
