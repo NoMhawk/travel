@@ -180,3 +180,8 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
   .hero-photo { min-height: 52vh; }
   .hero-photo h1 { font-size: 34px; }
 }
+
+/* Standalone trips (Dec 2026) */
+.trip-group { margin-top: 28px; }
+.trip-nav { margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,.12); }
+.route-steps li { margin-bottom: 6px; }
