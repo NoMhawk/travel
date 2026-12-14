@@ -15,3 +15,6 @@ Hosting: any free static host (e.g. Cloudflare Pages or Netlify) connected to th
 2. Add the page to `sitemap.xml` (and update `lastmod` on changed pages).
 3. Stats: Cloudflare Web Analytics is switched on for the whole Pages project, so new pages are tracked automatically. Check the page shows up in the Metrics tab after a day.
 4. After it's live, request indexing for the new URL in Google Search Console.
+
+## Affiliate links
+Hotel "Booking.com" buttons are built from `tools/affiliate-links.json` (network, affiliate ID and one Booking.com page per hotel). After editing it, run `python tools/apply_affiliate_links.py` and commit the changed pages. Currently Stay22 (AID `provenroutes`); set a hotel to `null` to keep its button as "link coming".

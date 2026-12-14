@@ -1,0 +1,32 @@
+{
+  "_about": "Booking links for every place Rich stayed. Edit this file, then run: python tools/apply_affiliate_links.py",
+  "network": {
+    "name": "Stay22",
+    "booking_template": "https://www.stay22.com/allez/booking?aid={aid}&campaign={campaign}&link={url}",
+    "aid": "provenroutes"
+  },
+  "hotels": {
+    "Kingston Hotel": "https://www.booking.com/hotel/au/kingston-kingston.html",
+    "Lufra Beachside Hotel": "https://www.booking.com/hotel/au/lufra-and-apartments.html",
+    "The Fox and Hounds Historic Hotel": null,
+    "BIG4 Iluka on Freycinet": "https://www.booking.com/hotel/au/big4-iluka-on-freycinet.html",
+    "Georges Bay Apartments": "https://www.booking.com/hotel/au/homelea-accommodation-spa-cottage-amp-apartments.html",
+    "AAA Granary cottage": "https://www.booking.com/hotel/au/aaa-granary-accommodatiion.html",
+    "Strahan Wilderness Lodge": "https://www.booking.com/hotel/au/strahan-wilderness-lodge-strahan.html",
+    "St Ives Apartments": "https://www.booking.com/hotel/au/st-ives-motel-apartments.html",
+    "Coolangatta Sands Hotel": "https://www.booking.com/hotel/au/coolangatta-sands-hostel.html",
+    "Glen Villa Resort": "https://www.booking.com/hotel/au/glen-villa-resort.html",
+    "YHA Brisbane City": "https://www.booking.com/hotel/au/brisbane-city-yha.html",
+    "Soho Brisbane": "https://www.booking.com/hotel/au/soho-brisbane-brisbane.html",
+    "Oaks Sunshine Coast Seaforth Resort": "https://www.booking.com/hotel/au/oaks-seaforth-resort.html",
+    "Villa Noosa Hotel": "https://www.booking.com/hotel/au/villa-noosa.html",
+    "Noosa Lakes Resort": "https://www.booking.com/hotel/au/australis-noosa-lakes.html",
+    "Magnums": "https://www.booking.com/hotel/au/airlie-beach-magnums.html",
+    "Marina View Apartment": "https://www.booking.com/hotel/au/marina-view-apartment.html",
+    "Vintage Coral Green": "https://www.booking.com/hotel/au/vintage-coral-green.html",
+    "Rainforest Motel": "https://www.booking.com/hotel/au/rainforest-motel.html",
+    "The Abbott Boutique Hotel": "https://www.booking.com/hotel/au/the-abbott-boutique.html",
+    "Port Douglas Motel": "https://www.booking.com/hotel/au/port-douglas-motel.html",
+    "The Grace Hotel": "https://www.booking.com/hotel/au/the-grace.html"
+  }
+}
