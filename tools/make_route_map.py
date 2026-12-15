@@ -288,6 +288,13 @@ T_LABELS = [
 ]
 
 
+T_PAGES = {1: "hobart-bruny-mt-field", 2: "tasman-peninsula-port-arthur",
+           3: "freycinet-bay-of-fires", 4: "launceston-cradle-mountain", 5: "strahan-west-coast"}
+T_STOP_PART = {"Hobart": 1, "Bruny Island": 1, "Mt Field": 1, "Fortescue Bay": 2, "Port Arthur": 2,
+               "Wineglass Bay": 3, "Bay of Fires": 3, "Hollybank": 4, "Launceston": 4,
+               "Cradle Mountain": 4, "Queenstown": 5, "Strahan": 5}
+
+
 def tasmania(au, other):
     set_view(1600, 1060, 143.0, 150.8, -40.15, 42)
     out = []
@@ -326,6 +333,7 @@ def tasmania(au, other):
           f'stroke-linecap="round"/>')
 
     for num, name, stop, lx, ly, anchor, sub in T_LABELS:
+        a(f'<a href="/{T_PAGES[num]}/" class="map-link">')
         sx, sy = xy(*T[stop])
         ex = lx - 12 if anchor == "start" else lx + 12
         a(f'<path d="M{sx:.1f},{sy:.1f} L{ex:.0f},{ly - 9:.0f}" stroke="{MUTED}" stroke-width="1.3" '
@@ -337,16 +345,24 @@ def tasmania(au, other):
         sub_x = tx if anchor == "start" else lx - 4
         a(f'<circle cx="{bx:.0f}" cy="{ly - 10:.0f}" r="17" fill="{GREEN}"/>')
         a(f'<text x="{bx:.0f}" y="{ly - 2:.0f}" font-family="{FONT}" font-size="22" fill="#fff" '
-          f'text-anchor="middle" font-weight="bold">{num}</text>')
+          f'text-anchor="middle" font-weight="bold" class="num">{num}</text>')
         name_x = tx if anchor == "start" else lx - 4
         text(name_x if anchor == "start" else bx + 26, ly, name, 30, INK, "start", "600")
         text(tx if anchor == "start" else bx - 17, ly + 30, sub, 21, MUTED,
              "start" if anchor == "start" else "start")
+        # Invisible box so the whole label is easy to tap.
+        x0 = bx - 22
+        x1 = max(name_x + len(name) * 17 if anchor == "start" else bx + 26 + len(name) * 17,
+                 (tx if anchor == "start" else bx - 17) + len(sub) * 11)
+        a(f'<rect x="{x0:.0f}" y="{ly - 36:.0f}" width="{x1 - x0:.0f}" height="76" fill="transparent"/>')
+        a('</a>')
 
     for name in T_STOPS:
         x, y = xy(*T[name])
         r = 10 if name == "Hobart" else 7
-        a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{ROUTE}" stroke-width="3.5"/>')
+        a(f'<a href="/{T_PAGES[T_STOP_PART[name]]}/" class="map-link"><title>{name}</title>'
+          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="22" fill="transparent"/>'
+          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{ROUTE}" stroke-width="3.5"/></a>')
 
     a(f'<rect x="36" y="36" width="520" height="150" rx="14" fill="#fff" opacity=".93"/>')
     a(f'<text x="64" y="90" font-family="{SERIF}" font-size="34" fill="{GREEN}" font-weight="bold">'
@@ -369,3 +385,13 @@ if __name__ == "__main__":
         with open(dest, "w", encoding="utf-8") as fh:
             fh.write(fn(au, other))
         print("wrote", os.path.normpath(dest), os.path.getsize(dest), "bytes")
+    # The Tasmania page carries the map inline so its places can be clicked.
+    page = os.path.join(here, "..", "tasmania", "index.html")
+    html = open(page, encoding="utf-8").read()
+    start, end = "<!-- tasmania-map -->", "<!-- /tasmania-map -->"
+    if start in html:
+        svg = tasmania(au, other).replace(f' width="{W}" height="{H}"', "", 1)
+        i, j = html.index(start) + len(start), html.index(end)
+        html = html[:i] + "\n" + svg + "\n" + html[j:]
+        open(page, "w", encoding="utf-8").write(html)
+        print("updated", os.path.normpath(page))
