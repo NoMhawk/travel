@@ -29,12 +29,12 @@
              font: 14px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #625e56; }
     .map-title strong { display: block; font: 700 18px Georgia, serif; color: #2f4a3a; }
       .grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
-    @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
-    .grid .map { height: 440px; }
+    
+    .grid .map { height: 540px; }
     .opt h2 { font-size: 21px; }
-    .t-soft { filter: saturate(.7) contrast(.9) brightness(1.04); }
-    .t-warm { filter: sepia(.3) saturate(.6) brightness(1.03) contrast(.95); }
-    .t-strong { filter: contrast(1.2) saturate(1.15); }
+    .t-soft { filter: saturate(.55) contrast(.85) brightness(1.06); }
+    .t-warm { filter: sepia(.45) saturate(.6) brightness(1.03) contrast(.95); }
+    .t-strong { filter: contrast(1.3) saturate(1.25); }
     .t-muted { filter: grayscale(.6) contrast(1.05) brightness(1.02); }
     .t-hills { mix-blend-mode: multiply; }
 </style>
@@ -43,7 +43,7 @@
   <div class="preview-banner">Six versions of the topographic map. Pick one to be the default on every area page. <a href="../blue-mountains-maps/">Back to the other map styles</a>.</div>
   <header class="site-header"><div class="wrap"><a class="site-name" href="/">Proven Routes</a>
     <nav class="site-nav"><a href="/#trips">Trips</a><a href="/plan-your-route/">Plan your route</a><a href="/#about">About</a></nav></div></header>
-  <main class="wrap" style="margin-top:28px; max-width:1240px">
+  <main class="wrap" style="margin-top:28px; max-width:1100px">
     <div class="grid">
       <section class="opt"><h2>1. Original</h2><p class="why">Esri's topographic map exactly as it comes.</p><div class="map" id="map-1" data-kind="topo" data-class=""></div></section>
       <section class="opt"><h2>2. Softer</h2><p class="why">Same map, a little paler and less saturated, so your numbered pins pop more.</p><div class="map" id="map-2" data-kind="topo" data-class="t-soft"></div></section>
