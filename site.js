@@ -109,8 +109,11 @@
       'and see them together on one page with my verdicts and tips.</p>' +
       '<p class="builder-actions"><button type="button" class="add-all"></button> ' +
       '<a class="see-trip" href="/my-trip/">See my trip</a></p>';
+    // Map-first pages keep this lower down, in #builder-slot.
+    var slot = document.getElementById('builder-slot');
     var anchor = document.querySelector('main .ad-note') || document.querySelector('main .facts');
-    if (anchor) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    if (slot) slot.appendChild(bar);
+    else if (anchor) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
     var allBtn = bar.querySelector('.add-all');
 
     function refreshBar() {
