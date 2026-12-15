@@ -15,6 +15,7 @@
     .map { height: 560px; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.1); background: #e9e5dc; }
     @media (max-width: 600px) { .map { height: 440px; } }
     .soft-tiles { filter: saturate(.35) sepia(.25) brightness(1.04) contrast(.92); }
+    .hill-tiles { mix-blend-mode: multiply; }
     .pin { background: none; border: 0; }
     .pin b { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
              background: #2f4a3a; color: #fff; font: 700 15px/1 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -59,8 +60,8 @@
     </section>
 
     <section class="opt">
-      <h2>D. Road map with a terrain switch</h2>
-      <p class="why">Option A by default, with a button in the corner to swap to terrain. One map that does both.</p>
+      <h2>D. Road map with calmer switches</h2>
+      <p class="why">The road map by default. Use the box in the top right to try three gentler options: <strong>Road + hills</strong> (the same road map with soft hill shading, so you can see the valleys and cliffs), <strong>Topographic</strong> (a cleaner terrain map with light contours), and <strong>Satellite</strong>.</p>
       <div class="map" id="map-d"></div>
     </section>
   </main>
@@ -81,13 +82,21 @@
   var LAYERS = {
     road: function () { return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: ATTR_OSM, className: 'soft-tiles' }); },
     terrain: function () { return L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { subdomains: 'abc', maxZoom: 17, attribution: ATTR_OSM + ', SRTM | style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }); },
+    hills: function () {
+      return L.layerGroup([
+        LAYERS.road(),
+        L.tileLayer('https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, opacity: .45, className: 'hill-tiles', attribution: 'Hill shading &copy; Esri' })
+      ]);
+    },
+    topo: function () { return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri, HERE, Garmin, USGS, NGA and others' }); },
+    satellite: function () { return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }); },
     osm: function () { return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: ATTR_OSM }); }
   };
   function makeMap(id, base, withSwitch) {
     var map = L.map(id, { scrollWheelZoom: false });
     var first = LAYERS[base]();
     first.addTo(map);
-    if (withSwitch) L.control.layers({ 'Road map': first, 'Terrain': LAYERS.terrain() }, null, { collapsed: false }).addTo(map);
+    if (withSwitch) L.control.layers({ 'Road map': first, 'Road + hills': LAYERS.hills(), 'Topographic': LAYERS.topo(), 'Satellite': LAYERS.satellite() }, null, { collapsed: false }).addTo(map);
     var pts = [];
     PLACES.forEach(function (p) {
       var icon = L.divIcon({ className: 'pin', html: '<b>' + p[0] + '</b>', iconSize: [30, 30], iconAnchor: [15, 15] });
