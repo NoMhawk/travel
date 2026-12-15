@@ -17,4 +17,4 @@ Hosting: any free static host (e.g. Cloudflare Pages or Netlify) connected to th
 4. After it's live, request indexing for the new URL in Google Search Console.
 
 ## Affiliate links
-Hotel "Booking.com" buttons are built from `tools/affiliate-links.json` (network, affiliate ID and one Booking.com page per hotel). After editing it, run `python tools/apply_affiliate_links.py` and commit the changed pages. Currently Stay22 (AID `provenroutes`); set a hotel to `null` to keep its button as "link coming".
+Hotel "Booking.com" buttons are built from `tools/affiliate-links.json` (network, affiliate ID and one Booking.com page per hotel). After editing it, run `python tools/apply_affiliate_links.py` and commit the changed pages. Currently CJ (Booking.com UK); the Stay22 format is kept in the JSON as a backup; set a hotel to `null` to keep its button as "link coming".
