@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Preview: Blue Mountains map options | Proven Routes</title>
+  <link rel="stylesheet" href="../preview.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    .opt { margin: 0 0 48px; }
+    .opt h2 { font-size: 24px; }
+    .opt .why { color: var(--muted); margin: 0 0 12px; max-width: 720px; }
+    .map { height: 560px; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.1); background: #e9e5dc; }
+    @media (max-width: 600px) { .map { height: 440px; } }
+    .pin { background: none; border: 0; }
+    .pin b { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
+             background: #2f4a3a; color: #fff; font: 700 15px/1 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+             border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.35); }
+    .leaflet-tooltip.pin-label { background: rgba(255,255,255,.94); border: 0; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+             font: 600 13px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2b2a27; padding: 3px 8px; }
+    .leaflet-tooltip.pin-label::before { display: none; }
+    .leaflet-popup-content { font: 14px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 12px 14px; }
+    .leaflet-popup-content b { font-family: Georgia, serif; color: #2f4a3a; font-size: 16px; }
+    .map-title { background: rgba(255,255,255,.94); padding: 8px 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+             font: 14px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #625e56; }
+    .map-title strong { display: block; font: 700 18px Georgia, serif; color: #2f4a3a; }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">Map options for the area pages, using the Blue Mountains. Pick one and it goes at the top of every area page. <a href="../blue-mountains/">See the page layout</a>.</div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="/">Proven Routes</a>
+      <nav class="site-nav"><a href="/#trips">Trips</a><a href="/plan-your-route/">Plan your route</a><a href="/#about">About</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="margin-top:28px">
+    <section class="opt">
+      <h2>A. Clean road map</h2>
+      <p class="why">Roads, towns and the national park in soft colours, so your numbered places stand out. Zoom and drag to explore. Tap a number for your note.</p>
+      <div class="map" id="map-a"></div>
+    </section>
+
+    <section class="opt">
+      <h2>B. Terrain map</h2>
+      <p class="why">Contours, cliffs, valleys and walking tracks. Shows why the Blue Mountains look the way they do, and suits walks and lookouts. Busier to read.</p>
+      <div class="map" id="map-b"></div>
+    </section>
+
+    <section class="opt">
+      <h2>C. Standard OpenStreetMap</h2>
+      <p class="why">The most detailed street map, with every road, track and car park. Looks like the map apps people already use.</p>
+      <div class="map" id="map-c"></div>
+    </section>
+
+    <section class="opt">
+      <h2>D. Road map with a terrain switch</h2>
+      <p class="why">Option A by default, with a button in the corner to swap to terrain. One map that does both.</p>
+      <div class="map" id="map-d"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><p>Map data © OpenStreetMap contributors. Place positions are approximate.</p></div></footer>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script>
+  var PLACES = [
+    [1, "Three Sisters, Echo Point", -33.7323, 150.3121, "25 Mar and 28 May. Go early, before breakfast.", "right"],
+    [2, "Scenic World", -33.7284, 150.3017, "27 May. Walk in via the Giant Stairway. Wait for the front seat.", "left"],
+    [3, "Govetts Leap", -33.6285, 150.3110, "25 Mar. A walk down and a rock pool.", "right"],
+    [4, "Anvil Rock", -33.6103, 150.3240, "25 Mar. Stunning.", "right"],
+    [5, "Wentworth Falls", -33.7262, 150.3747, "26 Mar. Walk to the bottom: epic.", "right"],
+    [6, "Olympian Rock", -33.7266, 150.3425, "26 Mar and 28 May. A lookout.", "right"]
+  ];
+  var ATTR_OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  var LAYERS = {
+    road: function () { return L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: ATTR_OSM + ' &copy; <a href="https://carto.com/attributions">CARTO</a>' }); },
+    terrain: function () { return L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { subdomains: 'abc', maxZoom: 17, attribution: ATTR_OSM + ', SRTM | style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' }); },
+    osm: function () { return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: ATTR_OSM }); }
+  };
+  function makeMap(id, base, withSwitch) {
+    var map = L.map(id, { scrollWheelZoom: false });
+    var first = LAYERS[base]();
+    first.addTo(map);
+    if (withSwitch) L.control.layers({ 'Road map': first, 'Terrain': LAYERS.terrain() }, null, { collapsed: false }).addTo(map);
+    var pts = [];
+    PLACES.forEach(function (p) {
+      var icon = L.divIcon({ className: 'pin', html: '<b>' + p[0] + '</b>', iconSize: [30, 30], iconAnchor: [15, 15] });
+      var m = L.marker([p[2], p[3]], { icon: icon, title: p[1] }).addTo(map);
+      m.bindTooltip(p[1], { permanent: true, direction: p[5], offset: [p[5] === 'left' ? -14 : 14, 0], className: 'pin-label' });
+      m.bindPopup('<b>' + p[0] + '. ' + p[1] + '</b><br>' + p[4] + '<br><a href="../blue-mountains/#place-' + p[0] + '">Read more</a>');
+      pts.push([p[2], p[3]]);
+    });
+    var title = L.control({ position: 'topleft' });
+    title.onAdd = function () { var d = L.DomUtil.create('div', 'map-title'); d.innerHTML = '<strong>My Blue Mountains</strong>1.5–2 hours west of Sydney'; return d; };
+    title.addTo(map);
+    map.fitBounds(pts, { padding: [50, 50] });
+    return map;
+  }
+  makeMap('map-a', 'road');
+  makeMap('map-b', 'terrain');
+  makeMap('map-c', 'osm');
+  makeMap('map-d', 'road', true);
+  </script>
+</body>
+</html>
