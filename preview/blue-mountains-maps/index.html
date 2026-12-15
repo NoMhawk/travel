@@ -75,7 +75,7 @@
     [3, "Govetts Leap", -33.6285, 150.3110, "25 Mar. A walk down and a rock pool.", "right"],
     [4, "Anvil Rock", -33.6103, 150.3240, "25 Mar. Stunning.", "right"],
     [5, "Wentworth Falls", -33.7262, 150.3747, "26 Mar. Walk to the bottom: epic.", "right"],
-    [6, "Olympian Rock", -33.7266, 150.3425, "26 Mar and 28 May. A lookout.", "bottom"]
+    [6, "Olympian Rock", -33.7266, 150.3425, "26 Mar and 28 May. A lookout.", "top"]
   ];
   var ATTR_OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   var LAYERS = {
@@ -92,7 +92,7 @@
     PLACES.forEach(function (p) {
       var icon = L.divIcon({ className: 'pin', html: '<b>' + p[0] + '</b>', iconSize: [30, 30], iconAnchor: [15, 15] });
       var m = L.marker([p[2], p[3]], { icon: icon, title: p[1] }).addTo(map);
-      m.bindTooltip(p[1], { permanent: true, direction: p[5], offset: p[5] === 'bottom' ? [0, 14] : [p[5] === 'left' ? -14 : 14, 0], className: 'pin-label' });
+      m.bindTooltip(p[1], { permanent: true, direction: p[5], offset: p[5] === "top" ? [0, -14] : p[5] === "bottom" ? [0, 14] : [p[5] === 'left' ? -14 : 14, 0], className: 'pin-label' });
       m.bindPopup('<b>' + p[0] + '. ' + p[1] + '</b><br>' + p[4] + '<br><a href="../blue-mountains/#place-' + p[0] + '">Read more</a>');
       pts.push([p[2], p[3]]);
     });
