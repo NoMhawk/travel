@@ -9,11 +9,15 @@ import math
 import os
 import sys
 
-W, H = 1600, 1220
-LON0, LON1 = 112.5, 166.0
-LAT0 = -9.0  # top edge
-COSLAT = math.cos(math.radians(27))
-K = W / ((LON1 - LON0) * COSLAT)
+W = H = LON0 = LAT0 = COSLAT = K = 0
+
+
+def set_view(w, h, lon0, lon1, lat0, mid_lat):
+    """Equirectangular view: lon0..lon1 across the width, lat0 at the top edge."""
+    global W, H, LON0, LAT0, COSLAT, K
+    W, H, LON0, LAT0 = w, h, lon0, lat0
+    COSLAT = math.cos(math.radians(mid_lat))
+    K = W / ((lon1 - lon0) * COSLAT)
 
 SEA = "#dce8ea"
 LAND = "#f6f1e6"
@@ -136,7 +140,7 @@ LABELS = [
 ]
 
 
-def main(src):
+def load(src):
     d = json.load(open(src, encoding="utf-8"))
     au, other = [], []
     for f in d["features"]:
@@ -147,7 +151,11 @@ def main(src):
         elif admin in ("Papua New Guinea", "Indonesia", "East Timor", "Timor-Leste",
                        "New Zealand", "Solomon Islands", "New Caledonia", "Vanuatu"):
             other.append(f)
+    return au, other
 
+
+def main(au, other):
+    set_view(1600, 1220, 112.5, 166.0, -9.0, 27)
     out = []
     a = out.append
     a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -223,10 +231,141 @@ def main(src):
     return "\n".join(out)
 
 
+# Tasmania loop. (lon, lat)
+T = {
+    "Hobart": (147.33, -42.88),
+    "Kettering": (147.25, -43.13),
+    "Bruny Island": (147.33, -43.30),
+    "Sorell": (147.56, -42.78),
+    "Dunalley": (147.81, -42.89),
+    "Eaglehawk Neck": (147.93, -43.01),
+    "Fortescue Bay": (147.96, -43.13),
+    "Port Arthur": (147.85, -43.14),
+    "Orford": (147.87, -42.56),
+    "Swansea": (148.06, -42.12),
+    "Coles Bay": (148.24, -42.12),
+    "Wineglass Bay": (148.30, -42.16),
+    "Bicheno": (148.30, -41.87),
+    "St Helens": (148.24, -41.32),
+    "Bay of Fires": (148.28, -41.20),
+    "Scottsdale": (147.52, -41.16),
+    "Hollybank": (147.22, -41.32),
+    "Launceston": (147.14, -41.44),
+    "Deloraine": (146.66, -41.52),
+    "Sheffield": (146.33, -41.38),
+    "Cradle Mountain": (145.95, -41.65),
+    "Tullah": (145.61, -41.73),
+    "Queenstown": (145.55, -42.08),
+    "Strahan": (145.33, -42.15),
+    "Derwent Bridge": (146.23, -42.14),
+    "Mt Field": (146.66, -42.68),
+    "New Norfolk": (147.06, -42.78),
+}
+T_ROAD = [
+    ["Hobart", "Kettering", "Bruny Island"],
+    ["Hobart", "Sorell", "Dunalley", "Eaglehawk Neck", "Fortescue Bay"],
+    ["Eaglehawk Neck", "Port Arthur"],
+    ["Dunalley", "Sorell", "Orford", "Swansea", "Coles Bay", "Wineglass Bay"],
+    ["Swansea", "Bicheno", "St Helens", "Bay of Fires"],
+    ["St Helens", "Scottsdale", "Hollybank", "Launceston", "Deloraine", "Sheffield",
+     "Cradle Mountain", "Tullah", "Queenstown", "Strahan"],
+    ["Queenstown", "Derwent Bridge", "Mt Field", "New Norfolk", "Hobart"],
+]
+T_STOPS = ["Hobart", "Bruny Island", "Fortescue Bay", "Port Arthur", "Wineglass Bay",
+           "Bay of Fires", "Hollybank", "Launceston", "Cradle Mountain", "Queenstown",
+           "Strahan", "Mt Field"]
+# (part number, name, anchor stop, label x, y, text-anchor, sub-label)
+T_LABELS = [
+    (1, "Hobart", "Hobart", 720, 885, "end", "28 Mar, and 6–8 Apr"),
+    (1, "Bruny Island", "Bruny Island", 1000, 975, "start", "29 Mar"),
+    (1, "Mt Field", "Mt Field", 560, 760, "end", "and Mount Wellington, 6 Apr"),
+    (2, "Tasman Peninsula", "Fortescue Bay", 1150, 800, "start", "kayaking and Port Arthur, 30–31 Mar"),
+    (3, "Freycinet", "Wineglass Bay", 1150, 560, "start", "Wineglass Bay, 31 Mar"),
+    (3, "Bay of Fires", "Bay of Fires", 1150, 300, "start", "1 Apr"),
+    (4, "Launceston", "Hollybank", 900, 150, "start", "and Hollybank, 2 Apr"),
+    (4, "Cradle Mountain", "Cradle Mountain", 430, 330, "end", "3 Apr"),
+    (5, "Strahan", "Strahan", 370, 560, "end", "and the west coast, 4–5 Apr"),
+]
+
+
+def tasmania(au, other):
+    set_view(1600, 1060, 143.0, 150.8, -40.15, 42)
+    out = []
+    a = out.append
+    a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+      f'role="img" aria-labelledby="t"><title id="t">Map of my 12-day loop around Tasmania by car: Hobart, '
+      f'Bruny Island, the Tasman Peninsula, Freycinet, the Bay of Fires, Launceston, Cradle Mountain, '
+      f'Strahan, Mt Field and back to Hobart</title>')
+    a(f'<rect width="{W}" height="{H}" fill="{SEA}"/>')
+    land = "".join(feature_path(f) for f in au)
+    a(f'<path d="{land}" fill="{LAND}" stroke="{LAND_EDGE}" stroke-width="5" stroke-linejoin="round"/>')
+    a(f'<path d="{land}" fill="{LAND}" stroke="{STATE_LINE}" stroke-width="1.5" stroke-linejoin="round"/>')
+
+    def text(x, y, s, size, fill, anchor="middle", weight="normal", family=FONT, extra=""):
+        a(f'<text x="{x:.0f}" y="{y:.0f}" font-family="{family}" font-size="{size}" fill="{fill}" '
+          f'text-anchor="{anchor}" font-weight="{weight}" stroke="{LAND}" stroke-width="6" '
+          f'paint-order="stroke" stroke-linejoin="round" {extra}>{s}</text>')
+
+    def sea_text(lon, lat, s):
+        x, y = xy(lon, lat)
+        a(f'<text x="{x:.0f}" y="{y:.0f}" font-family="{FONT}" font-size="26" fill="#8fa6ab" '
+          f'text-anchor="middle" font-style="italic">{s}</text>')
+
+    sea_text(146.4, -40.45, "Bass Strait")
+    sea_text(149.7, -42.9, "Tasman Sea")
+    sea_text(144.0, -43.4, "Southern Ocean")
+    x, y = xy(147.0, -41.95)
+    a(f'<text x="{x:.0f}" y="{y:.0f}" font-family="{SERIF}" font-size="44" fill="#b3a78c" '
+      f'text-anchor="middle" letter-spacing="10">TASMANIA</text>')
+
+    for leg in T_ROAD:
+        pts = " ".join("%.1f,%.1f" % xy(*T[s]) for s in leg)
+        a(f'<polyline points="{pts}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" '
+          f'stroke-linecap="round" opacity=".8"/>')
+        a(f'<polyline points="{pts}" fill="none" stroke="{ROUTE}" stroke-width="5.5" stroke-linejoin="round" '
+          f'stroke-linecap="round"/>')
+
+    for num, name, stop, lx, ly, anchor, sub in T_LABELS:
+        sx, sy = xy(*T[stop])
+        ex = lx - 12 if anchor == "start" else lx + 12
+        a(f'<path d="M{sx:.1f},{sy:.1f} L{ex:.0f},{ly - 9:.0f}" stroke="{MUTED}" stroke-width="1.3" '
+          f'fill="none" opacity=".6"/>')
+        # Number badge before (start) or after (end) the name.
+        w = len(name) * 16.5
+        bx = lx + 18 if anchor == "start" else lx - w - 18
+        tx = lx + 44 if anchor == "start" else lx - 4
+        sub_x = tx if anchor == "start" else lx - 4
+        a(f'<circle cx="{bx:.0f}" cy="{ly - 10:.0f}" r="17" fill="{GREEN}"/>')
+        a(f'<text x="{bx:.0f}" y="{ly - 2:.0f}" font-family="{FONT}" font-size="22" fill="#fff" '
+          f'text-anchor="middle" font-weight="bold">{num}</text>')
+        name_x = tx if anchor == "start" else lx - 4
+        text(name_x if anchor == "start" else bx + 26, ly, name, 30, INK, "start", "600")
+        text(tx if anchor == "start" else bx - 17, ly + 30, sub, 21, MUTED,
+             "start" if anchor == "start" else "start")
+
+    for name in T_STOPS:
+        x, y = xy(*T[name])
+        r = 10 if name == "Hobart" else 7
+        a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{ROUTE}" stroke-width="3.5"/>')
+
+    a(f'<rect x="36" y="36" width="520" height="150" rx="14" fill="#fff" opacity=".93"/>')
+    a(f'<text x="64" y="90" font-family="{SERIF}" font-size="34" fill="{GREEN}" font-weight="bold">'
+      f'My Tasmania loop</text>')
+    a(f'<text x="64" y="128" font-family="{FONT}" font-size="22" fill="{MUTED}">'
+      f'12 days by hire car, 28 March to 8 April 2026</text>')
+    a(f'<text x="64" y="162" font-family="{FONT}" font-size="22" fill="{MUTED}">'
+      f'2,400 km, anticlockwise from Hobart</text>')
+    a("</svg>")
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    dest = os.path.join(here, "..", "img", "route-map", "route-map.svg")
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    with open(dest, "w", encoding="utf-8") as fh:
-        fh.write(main(sys.argv[1]))
-    print("wrote", os.path.normpath(dest), os.path.getsize(dest), "bytes")
+    au, other = load(sys.argv[1])
+    folder = os.path.join(here, "..", "img", "route-map")
+    os.makedirs(folder, exist_ok=True)
+    for name, fn in [("route-map.svg", main), ("tasmania-map.svg", tasmania)]:
+        dest = os.path.join(folder, name)
+        with open(dest, "w", encoding="utf-8") as fh:
+            fh.write(fn(au, other))
+        print("wrote", os.path.normpath(dest), os.path.getsize(dest), "bytes")
