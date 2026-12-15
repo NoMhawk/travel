@@ -1,9 +1,10 @@
 {
   "_about": "Booking links for every place Rich stayed. Edit this file, then run: python tools/apply_affiliate_links.py",
   "network": {
-    "name": "Stay22",
-    "booking_template": "https://www.stay22.com/allez/booking?aid={aid}&campaign={campaign}&link={url}",
-    "aid": "provenroutes"
+    "name": "CJ (Booking.com UK, approved 15 Dec 2026)",
+    "booking_template": "https://www.dpbolvw.net/click-101936228-15734754?url={url}&sid={campaign}",
+    "aid": "",
+    "_stay22_backup": "https://www.stay22.com/allez/booking?aid=provenroutes&campaign={campaign}&link={url}"
   },
   "hotels": {
     "Kingston Hotel": "https://www.booking.com/hotel/au/kingston-kingston.html",
