@@ -217,10 +217,9 @@ a.card-body { display: block; color: inherit; text-decoration: none; }
 .hero-map h1 { margin: 0 0 8px; font-size: 42px; }
 .hero-map .lede { margin: 0 0 20px; color: var(--muted); }
 .route-map { display: block; max-width: 900px; margin: 0 auto; padding: 0 20px; text-decoration: none; }
-.route-map img { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 0 2px 14px rgba(0,0,0,.08); transition: box-shadow .2s; }
-.route-map:hover img, .route-map:focus img { box-shadow: 0 4px 22px rgba(0,0,0,.18); }
-.route-map-cta { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--green); }
-.route-map:hover .route-map-cta { text-decoration: underline; }
+.route-map > svg { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+.route-map-note { margin: 12px 0 0; color: var(--muted); }
+.route-map-cta { font-weight: 600; color: var(--green); }
 .route-map-figure img { border-radius: 8px; }
 @media (max-width: 640px) {
   .hero-map { padding-top: 24px; }
@@ -229,6 +228,10 @@ a.card-body { display: block; color: inherit; text-decoration: none; }
 }
 .route-map-figure { width: min(1000px, calc(100vw - 24px)); position: relative; left: 50%; transform: translateX(-50%); }
 .route-map-figure figcaption { max-width: 720px; margin-left: auto; margin-right: auto; }
+.route-map-figure > svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+.map-link { cursor: pointer; }
+.map-link:hover text:not(.num), .map-link:focus text:not(.num) { fill: var(--green); text-decoration: underline; }
+.map-link:hover circle[stroke] { fill: #d0562a; }
 
 /* ---------- Area pages, map-first layout (Dec 2026) ---------- */
 .area-page .wrap { max-width: 860px; }

@@ -107,6 +107,21 @@ P = {
     "Port Douglas": (145.46, -16.48),
 }
 
+# Which page each stop opens.
+PAGES = {
+    "Sydney": "sydney", "Blue Mountains": "blue-mountains",
+    "Hobart": "hobart-bruny-mt-field", "Bruny Island": "hobart-bruny-mt-field",
+    "Mt Field": "hobart-bruny-mt-field", "Port Arthur": "tasman-peninsula-port-arthur",
+    "Freycinet": "freycinet-bay-of-fires", "Bay of Fires": "freycinet-bay-of-fires",
+    "Launceston": "launceston-cradle-mountain", "Cradle Mountain": "launceston-cradle-mountain",
+    "Strahan": "strahan-west-coast",
+    "Gold Coast": "gold-coast", "Byron Bay": "byron-bay", "Brisbane": "brisbane",
+    "Sunshine Coast": "sunshine-coast-noosa", "Noosa": "sunshine-coast-noosa", "K'gari": "kgari",
+    "Airlie Beach": "whitsundays", "Townsville": "magnetic-island-mission-beach",
+    "Magnetic Island": "magnetic-island-mission-beach", "Mission Beach": "magnetic-island-mission-beach",
+    "Cairns": "cairns", "Port Douglas": "port-douglas-daintree",
+}
+
 # Ground legs (car, coach, train, ferry, tour), drawn solid.
 GROUND = [
     ["Sydney", "Blue Mountains"],
@@ -202,8 +217,9 @@ def main(au, other):
         a(f'<polyline points="{pts}" fill="none" stroke="{ROUTE}" stroke-width="5" stroke-linejoin="round" '
           f'stroke-linecap="round"/>')
 
-    # Leader lines and labels.
+    # Leader lines and labels, each a link to its trip page.
     for name, stop, lx, ly, anchor, sub in LABELS:
+        a(f'<a href="/{"tasmania" if name == "Tasmania" else PAGES[stop]}/" class="map-link">')
         sx, sy = xy(*P[stop])
         ex = lx - 10 if anchor == "start" else lx + 10
         a(f'<path d="M{sx:.1f},{sy:.1f} L{ex:.0f},{ly - 8:.0f}" stroke="{MUTED}" stroke-width="1.2" '
@@ -211,12 +227,18 @@ def main(au, other):
         text(lx, ly, name, 30, INK, anchor, "600")
         if sub:
             text(lx, ly + 26, sub, 21, MUTED, anchor)
+        wid = max(len(name) * 17, len(sub or "") * 11) + 10
+        x0 = lx - 5 if anchor == "start" else lx - wid
+        a(f'<rect x="{x0:.0f}" y="{ly - 30:.0f}" width="{wid:.0f}" height="{62 if sub else 40}" '
+          f'fill="transparent"/></a>')
 
     # Stop dots.
     for name, (lon, lat) in P.items():
         x, y = xy(lon, lat)
         r = 9 if name in ("Sydney",) else 6.5
-        a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{ROUTE}" stroke-width="3.5"/>')
+        a(f'<a href="/{PAGES[name]}/" class="map-link"><title>{name}</title>'
+          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="14" fill="transparent"/>'
+          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{ROUTE}" stroke-width="3.5"/></a>')
 
     # Title block and legend.
     a(f'<rect x="36" y="36" width="560" height="196" rx="14" fill="#fff" opacity=".93"/>')
@@ -288,6 +310,13 @@ T_LABELS = [
 ]
 
 
+T_PAGES = {1: "hobart-bruny-mt-field", 2: "tasman-peninsula-port-arthur",
+           3: "freycinet-bay-of-fires", 4: "launceston-cradle-mountain", 5: "strahan-west-coast"}
+T_STOP_PART = {"Hobart": 1, "Bruny Island": 1, "Mt Field": 1, "Fortescue Bay": 2, "Port Arthur": 2,
+               "Wineglass Bay": 3, "Bay of Fires": 3, "Hollybank": 4, "Launceston": 4,
+               "Cradle Mountain": 4, "Queenstown": 5, "Strahan": 5}
+
+
 def tasmania(au, other):
     set_view(1600, 1060, 143.0, 150.8, -40.15, 42)
     out = []
@@ -326,6 +355,7 @@ def tasmania(au, other):
           f'stroke-linecap="round"/>')
 
     for num, name, stop, lx, ly, anchor, sub in T_LABELS:
+        a(f'<a href="/{T_PAGES[num]}/" class="map-link">')
         sx, sy = xy(*T[stop])
         ex = lx - 12 if anchor == "start" else lx + 12
         a(f'<path d="M{sx:.1f},{sy:.1f} L{ex:.0f},{ly - 9:.0f}" stroke="{MUTED}" stroke-width="1.3" '
@@ -337,16 +367,24 @@ def tasmania(au, other):
         sub_x = tx if anchor == "start" else lx - 4
         a(f'<circle cx="{bx:.0f}" cy="{ly - 10:.0f}" r="17" fill="{GREEN}"/>')
         a(f'<text x="{bx:.0f}" y="{ly - 2:.0f}" font-family="{FONT}" font-size="22" fill="#fff" '
-          f'text-anchor="middle" font-weight="bold">{num}</text>')
+          f'text-anchor="middle" font-weight="bold" class="num">{num}</text>')
         name_x = tx if anchor == "start" else lx - 4
         text(name_x if anchor == "start" else bx + 26, ly, name, 30, INK, "start", "600")
         text(tx if anchor == "start" else bx - 17, ly + 30, sub, 21, MUTED,
              "start" if anchor == "start" else "start")
+        # Invisible box so the whole label is easy to tap.
+        x0 = bx - 22
+        x1 = max(name_x + len(name) * 17 if anchor == "start" else bx + 26 + len(name) * 17,
+                 (tx if anchor == "start" else bx - 17) + len(sub) * 11)
+        a(f'<rect x="{x0:.0f}" y="{ly - 36:.0f}" width="{x1 - x0:.0f}" height="76" fill="transparent"/>')
+        a('</a>')
 
     for name in T_STOPS:
         x, y = xy(*T[name])
         r = 10 if name == "Hobart" else 7
-        a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{ROUTE}" stroke-width="3.5"/>')
+        a(f'<a href="/{T_PAGES[T_STOP_PART[name]]}/" class="map-link"><title>{name}</title>'
+          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="22" fill="transparent"/>'
+          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{ROUTE}" stroke-width="3.5"/></a>')
 
     a(f'<rect x="36" y="36" width="520" height="150" rx="14" fill="#fff" opacity=".93"/>')
     a(f'<text x="64" y="90" font-family="{SERIF}" font-size="34" fill="{GREEN}" font-weight="bold">'
@@ -369,3 +407,17 @@ if __name__ == "__main__":
         with open(dest, "w", encoding="utf-8") as fh:
             fh.write(fn(au, other))
         print("wrote", os.path.normpath(dest), os.path.getsize(dest), "bytes")
+    # Pages carry their map inline so its places can be clicked.
+    for rel, marker, fn in [("tasmania/index.html", "tasmania-map", tasmania),
+                            ("index.html", "route-map", main),
+                            ("my-full-route/index.html", "route-map", main)]:
+        page = os.path.join(here, "..", rel)
+        html = open(page, encoding="utf-8").read()
+        start, end = f"<!-- {marker} -->", f"<!-- /{marker} -->"
+        if start not in html:
+            continue
+        svg = fn(au, other).replace(f' width="{W}" height="{H}"', "", 1)
+        i, j = html.index(start) + len(start), html.index(end)
+        html = html[:i] + "\n" + svg + "\n" + html[j:]
+        open(page, "w", encoding="utf-8").write(html)
+        print("updated", os.path.normpath(page))
