@@ -177,3 +177,49 @@ details.story .photos img { width: 100%; height: 240px; object-fit: cover; borde
   details.story .photos { grid-template-columns: 1fr; }
 }
 .leg-facts span.gap { display: inline; font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+
+/* Area page (Blue Mountains preview, Dec 2026): map first */
+.wrap.narrow { max-width: 860px; }
+.title-band { background: var(--paper); border-bottom: 1px solid var(--line); }
+.title-band .wrap { padding-top: 22px; padding-bottom: 20px; }
+.crumbs { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+.crumbs a { color: var(--muted); }
+.title-band h1 { font-size: 42px; margin: 0 0 8px; }
+.one-line { font-family: var(--serif); font-size: 19px; margin: 0 0 12px; max-width: 760px; }
+.one-line strong { color: var(--green); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li { background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
+.map-band { background: var(--sand); padding: 20px 0 10px; }
+.area-map-figure { margin: 0 auto; max-width: 960px; }
+.area-map { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.08); background: #f6f1e6; }
+.area-map .map-pin { cursor: pointer; }
+.area-map .map-pin:hover circle, .area-map .map-pin:focus circle { stroke-width: 6; }
+.area-map-figure figcaption { font-size: 14px; color: var(--muted); padding: 8px 2px; }
+main.narrow { margin-top: 36px; }
+.places { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.places li { display: grid; grid-template-columns: 180px 1fr; gap: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; scroll-margin-top: 16px; }
+.places li:target { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.places img, .photo-slot { width: 180px; height: 140px; object-fit: cover; border-radius: 8px; }
+.photo-slot { display: flex; align-items: center; justify-content: center; background: var(--bg); border: 2px dashed var(--line); color: var(--muted); font-size: 13px; }
+.places h3 { display: flex; align-items: center; gap: 8px; margin: 2px 0 2px; }
+.places .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #fff; font: 700 15px var(--sans); display: inline-flex; align-items: center; justify-content: center; }
+.places p { margin: 4px 0; font-size: 15px; }
+.places .when { color: var(--muted); font-size: 13px; }
+.tag { display: inline-block; font-size: 12px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 4px; }
+.tag.do { background: var(--green-soft); color: var(--green); }
+.facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.facts-grid div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
+.facts-grid span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.facts-grid strong { display: block; font-size: 17px; margin: 2px 0 4px; }
+.facts-grid p { margin: 0; font-size: 14px; color: var(--muted); }
+.stay-cta { margin-top: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
+.stay-cta p { margin: 0 0 10px; font-size: 15px; }
+.builder-box { background: var(--green-soft); border-radius: var(--r); padding: 20px; }
+.builder-box h2 { font-size: 22px; }
+@media (max-width: 600px) {
+  .title-band h1 { font-size: 32px; }
+  .map-band .wrap { padding: 0 8px; }
+  .places li { grid-template-columns: 1fr; }
+  .places img, .photo-slot { width: 100%; height: 180px; }
+  .facts-grid { grid-template-columns: 1fr; }
+}
