@@ -229,3 +229,7 @@ a.card-body { display: block; color: inherit; text-decoration: none; }
 }
 .route-map-figure { width: min(1000px, calc(100vw - 24px)); position: relative; left: 50%; transform: translateX(-50%); }
 .route-map-figure figcaption { max-width: 720px; margin-left: auto; margin-right: auto; }
+.route-map-figure > svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+.route-map-figure .map-link { cursor: pointer; }
+.route-map-figure .map-link:hover text:not(.num), .route-map-figure .map-link:focus text:not(.num) { fill: var(--green); text-decoration: underline; }
+.route-map-figure .map-link:hover circle[stroke] { fill: #d0562a; }
