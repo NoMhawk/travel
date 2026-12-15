@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Whitsundays: 8 nights from Airlie Beach, with real costs | Proven Routes</title>
   <meta name="description" content="8 nights in the Whitsundays, tested for real: a liveaboard, a fast boat to Whitehaven, what it actually cost, where I stayed, weather plan B, and what to do differently.">
-  <link rel="stylesheet" href="../style.css?v=20261215d">
+  <link rel="stylesheet" href="../style.css?v=20261215e">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/whitsundays.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,44 +39,160 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/whitsundays/cover-hill-inlet.jpg')">
+
+  <main>
+
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../kgari/">← K'gari</a> · <a href="../magnetic-island-mission-beach/">Magnetic Island and Mission Beach →</a></p>
+        <h1>The Whitsundays: 8 nights from Airlie Beach</h1>
+        <div class="verdict"><strong>Verdict:</strong> Beautiful, with lots to do, but a tricky one to advise on. Unless you spend a lot on sailboats and island-hopping, Airlie is quite small, so on a tight budget it's a completely different set-up. <span class="todo">Rich to update: your one-line call (worth it, skip, or do differently).</span></div>
+      </div>
+    </section>
+
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
     <div class="wrap">
-      <h1>The Whitsundays: 8 nights from Airlie Beach</h1>
-      <p class="lede">Hill Inlet and Whitehaven Beach from the lookout, Whitsunday Island</p>
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="Airlie Beach" data-lat="-20.268" data-lng="148.718" data-label="left" data-note="4 to 12 May. My base: sunrise walks, the lagoon and the marina.">
+        <img src="../img/whitsundays/airlie-beach-sunrise.jpg" alt="Airlie Beach" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> Airlie Beach</h3>
+          <p class="when">4 to 12 May · <a href="#day-2">read the day</a></p>
+          <p>My base: sunrise walks, the lagoon and the marina.</p>
+        </div>
+      </li>
+      <li class="place" id="place-2" data-n="2" data-name="Hook Island mooring" data-lat="-20.14" data-lng="148.94" data-label="right" data-note="5 and 6 May. The first night on the Power Play catamaran.">
+        <img src="../img/whitsundays/sunrise-hook-island.jpg" alt="Hook Island mooring" loading="lazy">
+        <div>
+          <h3><span class="n">2</span> Hook Island mooring</h3>
+          <p class="when">5 and 6 May · <a href="#day-2">read the day</a></p>
+          <p>The first night on the Power Play catamaran.</p>
+        </div>
+      </li>
+      <li class="place" id="place-3" data-n="3" data-name="Hill Inlet" data-lat="-20.262" data-lng="149.033" data-label="right" data-note="6 May. The lookout on a grey day. The colours were disappointing.">
+        <img src="../img/whitsundays/hill-inlet-grey-day.jpg" alt="Hill Inlet" loading="lazy">
+        <div>
+          <h3><span class="n">3</span> Hill Inlet</h3>
+          <p class="when">6 May · <a href="#day-3">read the day</a></p>
+          <p>The lookout on a grey day. The colours were disappointing.</p>
+        </div>
+      </li>
+      <li class="place" id="place-4" data-n="4" data-name="Whitehaven Beach" data-lat="-20.288" data-lng="149.04" data-label="bottom" data-note="10 May. By fast boat (Ocean Explorer) after Viper was cancelled.">
+        <img src="../img/whitsundays/whitehaven-sand-path.jpg" alt="Whitehaven Beach" loading="lazy">
+        <div>
+          <h3><span class="n">4</span> Whitehaven Beach</h3>
+          <p class="when">10 May · <a href="#day-7">read the day</a></p>
+          <p>By fast boat (Ocean Explorer) after Viper was cancelled.</p>
+        </div>
+      </li>
+      <li class="place" id="place-5" data-n="5" data-name="Daydream and South Molle" data-lat="-20.258" data-lng="148.82" data-label="bottom" data-note="11 May. The Two Island Safari jetski tour.">
+        <img src="../img/whitsundays/jetski-island-view.jpg" alt="Daydream and South Molle" loading="lazy">
+        <div>
+          <h3><span class="n">5</span> Daydream and South Molle</h3>
+          <p class="when">11 May · <a href="#day-8">read the day</a></p>
+          <p>The Two Island Safari jetski tour.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2 id="planning-it">Planning it</h2>
+    <div class="plan-grid">
+      <a class="plan-tile" href="#days-to-allow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span class="t-label">Time</span><strong>8 nights</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#getting-there-and-away"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 000-8H10a4 4 0 010-8h6"/></svg><span class="t-label">Getting around</span><strong>No car needed</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#where-i-stayed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span class="t-label">Who and where</span><strong>Solo, then two from 9 May</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#day-by-day"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span class="t-label">Booked</span><strong>Tours: Power Play liveaboard, a fast boat to Whitehaven, a jetski tour</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#what-it-really-cost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9c-.4-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.6M12 6v1.5M12 16.5V18"/></svg><span class="t-label">What it cost</span><strong>About £830–870 known so far</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#weather-plan-b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 01-.4-8A5.5 5.5 0 0117.3 8.6 3.7 3.7 0 0117 17z"/><path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/></svg><span class="t-label">If the weather turns</span><strong>What I swapped in, and what still ran</strong><span class="t-more">More →</span></a>
     </div>
-  </section>
 
-  <main class="wrap">
+    <h2 id="day-by-day">Day by day</h2>
+    <p class="section-note">Tap a day to open it and see all its photos.</p>
 
-    <div class="verdict"><strong>Verdict:</strong> Beautiful, with lots to do, but a tricky one to advise on. Unless you spend a lot on sailboats and island-hopping, Airlie is quite small, so on a tight budget it's a completely different set-up. <span class="todo">Rich to update: your one-line call (worth it, skip, or do differently).</span></div>
+    <div class="day" id="day-1">
+      <h3><span class="date">Day 1 · 4 May</span>Fly Brisbane → Proserpine</h3>
+      <div class="photos single"><img src="../img/whitsundays/airlie-beach-afternoon.jpg" alt="Airlie Beach at low tide, with yachts moored offshore and palm fronds framing the view" width="1200" height="900" loading="lazy"></div>
+      <p>A lovely breakfast in Brisbane (awful coffee), then the train to the airport. My bags were over the weight limit on all three counts: 3 kg over on the checked bag, 4 kg over on the carry-on and 3 kg over on the laptop bag. I talked my way past the check-in desk, got stopped at the gate, and somehow came out of it with a free upgrade to an exit-row seat. Into Airlie, sorted the airport transfer, dropped the bags and went for a Guinness.</p>
+      <p>The cheap hotel (Magnums) was what I expected: a room the size of a prison cell, right next to a nightclub. KC's was recommended to me by several people for dinner.</p>
+      <p class="tip"><strong>Tip:</strong> check your bags against the airline's weight limits before you go. I got lucky.</p>
+    </div>
 
-    <ul class="facts">
-      <li>8 nights</li>
-      <li>No car needed</li>
-      <li>Solo, then two from 9 May</li>
-      <li>Tours: Power Play liveaboard, a fast boat to Whitehaven, a jetski tour</li>
-      <li>About £830–870 known so far</li>
-    </ul>
+    <div class="day" id="day-2">
+      <h3><span class="date">Day 2 · 5 May</span>Airlie Beach, then onto the boat</h3>
+      <div class="photos"><img src="../img/whitsundays/airlie-beach-sunrise.jpg" alt="Sunrise behind palm trees on Airlie Beach" width="1200" height="900" loading="lazy"><img src="../img/whitsundays/island-from-catamaran.jpg" alt="A small green island seen from the back deck of the catamaran" width="1200" height="900" loading="lazy"></div>
+      <p>Up at 5am for a walk along the beach to watch the sunrise. Checked out, went for a long walk, had a great fried breakfast, then sat round the lagoon for a couple of hours. Sushi, grabbed the bags and down to the marina to meet the catamaran (Power Play). By evening we were moored off Hook Island.</p>
+    </div>
 
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
+    <div class="day" id="day-3">
+      <h3><span class="date">Day 3 · 6 May</span>Hill Inlet on a grey day</h3>
+      <div class="photos"><img src="../img/whitsundays/sunrise-hook-island.jpg" alt="Sunrise between two islands, seen from the bow of the catamaran" width="1200" height="900" loading="lazy"><img src="../img/whitsundays/hill-inlet-grey-day.jpg" alt="Hill Inlet under heavy grey cloud, the sand and water looking pale and flat" width="1200" height="900" loading="lazy"></div>
+      <p>Woke up moored between Hook Island and Whitsunday Island and watched the sunrise. Then an hour's motor to the inlet and the walk up to the Hill Inlet lookout. It was grey and overcast, then it rained. The colours were disappointing, but it is what it is.</p>
+      <p class="todo">Rich to update: the rest of this day on the liveaboard (snorkelling, Whitehaven Beach, the jacuzzi?).</p>
+    </div>
 
+    <div class="day" id="day-4">
+      <h3><span class="date">Day 4 · 7 May</span>Paddleboarding, back to Airlie</h3>
+      <p>Paddleboarding off the boat, then back to Airlie (the plan had us in around noon). That night I moved into the Marina View Apartment.</p>
+      <p class="todo">Rich to update: what this day was like, and your verdict on the liveaboard.</p>
+    </div>
+
+    <div class="day" id="day-5">
+      <h3><span class="date">Day 5 · 8 May</span>Admin day</h3>
+      <div class="photos single"><img src="../img/whitsundays/airlie-foreshore-jetty.jpg" alt="A rocky foreshore and jetty at Airlie Beach on a sunny morning" width="900" height="1200" loading="lazy"></div>
+      <p>A day of sorting things out: cancelling and rebooking tours.</p>
+      <p class="todo">Rich to update: which tours were cancelled or rebooked, and why.</p>
+    </div>
+
+    <div class="day" id="day-6">
+      <h3><span class="date">Day 6 · 9 May</span>Pickleball, and my travel companion arrives</h3>
+      <div class="photos"><img src="../img/whitsundays/marina-sunset.jpg" alt="Yacht masts silhouetted against an orange sunset at the marina" width="1200" height="900" loading="lazy"><img src="../img/whitsundays/heron-at-dusk.jpg" alt="A white heron standing in shallow water at dusk" width="900" height="1200" loading="lazy"></div>
+      <p>Up very early for the sunrise, then pickleball at 7am. A great crowd and good fun. A couple of hours of washing and admin at the apartment, then the bus to the airport to meet my travel companion. Bus back, a wander through town and a lovely sunset. We tried for pizza but the wait was too long, so we went for an Indian, which was just OK.</p>
+      <p>The plan had an afternoon ferry to Hamilton Island today. <span class="todo">Rich to update: did Hamilton Island happen, or was it dropped?</span></p>
+    </div>
+
+    <div class="day" id="day-7">
+      <h3><span class="date">Day 7 · 10 May</span>Viper cancelled, fast boat to Whitehaven instead</h3>
+      <div class="photos"><img src="../img/whitsundays/whitehaven-sand-path.jpg" alt="A white sand path through the bush down to Whitehaven Beach" width="900" height="1200" loading="lazy"><img src="../img/whitsundays/whitehaven-driftwood.jpg" alt="Bleached driftwood on the white sand of Whitehaven Beach" width="900" height="1200" loading="lazy"></div>
+      <p>Viper cancelled because of the weather. I didn't tell my travel companion while she was travelling, so she wouldn't worry, and booked Ocean Explorer instead: one of the fast yellow RIBs (rigid inflatable boats). We'd been warned the weather was bad, but with no spare days we had no choice.</p>
+      <p>It turned out to be a right laugh. After sweet-talking the guide, I went ahead of the group and got some amazing shots of Whitehaven Beach with nobody on it. We did two snorkel stops, and my travel companion saw George, the big fish, and other large fish at one of them. On the way back she rode on the outside of the RIB on the good side; the two on the other side got absolutely soaked. We dodged the rain, jumped the waves in the twin-engine RIB and had a great time.</p>
+    </div>
+
+    <div class="day" id="day-8">
+      <h3><span class="date">Day 8 · 11 May</span>Jetski tour</h3>
+      <div class="photos"><img src="../img/whitsundays/airlie-jetty-rocks.jpg" alt="Rocks and a jetty on the Airlie Beach waterfront under grey cloud" width="1200" height="900" loading="lazy"><img src="../img/whitsundays/jetski-island-view.jpg" alt="The front of a jetski heading across turquoise water towards a green island" width="900" height="1200" loading="lazy"></div>
+      <p>The Two Island Safari jetski tour (2 hours, round Daydream and South Molle Islands, at 12pm in the plan).</p>
+      <p class="todo">Rich to update: how the jetski tour went, and your verdict.</p>
+    </div>
+
+    <div class="day" id="day-9">
+      <h3><span class="date">Travel out · 12 May</span>To Townsville</h3>
+      <p>The plan was the RailBus at about 5:45am to Proserpine, then the Spirit of Queensland train at 7:16am to Townsville. Industrial action delayed the trains and we left about 3 hours late. The rest of that day is on the <a href="../magnetic-island-mission-beach/">Magnetic Island and Mission Beach</a> page.</p>
+    </div>
+
+    <section class="details-band" aria-labelledby="details-title">
+      <p class="details-kicker">More detail</p>
+      <h2 id="details-title" class="details-title">The details</h2>
+      <p class="details-sub">Getting there, what it really cost, the weather, my verdicts and where I stayed.</p>
     <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers the Whitsundays only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
-
-    <h2>Days to allow</h2>
+    <h2 id="days-to-allow">Days to allow</h2>
     <p><strong>I had 8 nights: 4 to 12 May.</strong> I flew into Proserpine on the afternoon of 4 May and left early on 12 May by bus and train to Townsville.</p>
     <p>That turned out to be tight. When the weather turned, I had <strong>no spare days</strong>, so when my reef day was cancelled I had to take whatever boat was going the same day.</p>
     <p>How many days to allow is a tricky one to advise on. It's beautiful with lots to do, and I can see how people stay for weeks. I stayed about a week, split in two halves: the first on my own, the second with my travel companion. I repeated some things, like the lookout, once my companion arrived. Partly that gave me two chances at good weather, and partly the sailing trip had already been booked before my companion decided to join.</p>
-
-    <h2>Getting there and away</h2>
+    <h2 id="getting-there-and-away">Getting there and away</h2>
     <p><strong>Getting there:</strong> I came from <a href="../brisbane/">Brisbane</a>. I flew Virgin Australia flight VA1117, Brisbane to Proserpine, 12:45 to 14:35 on 4 May. The flight cost A$163.60 (about £86). Then I took the airport shuttle to Airlie Beach (about £10–13 in my plan, an estimate).</p>
     <p><strong>Getting away:</strong> on 12 May I took the RailBus at about 5:45am to Proserpine, then the Spirit of Queensland train at 7:16am to Townsville. The RailBus was about £17 per person and the train A$33 for the two of us. Industrial action delayed the trains and we left about 3 hours late. Next came <a href="../magnetic-island-mission-beach/">Magnetic Island and Mission Beach</a>.</p>
-
-    <h2>The route at a glance</h2>
+    <h2 id="the-route-at-a-glance">The route at a glance</h2>
     <p>Brisbane → Proserpine (flight) → Airlie Beach → 2 nights on a liveaboard catamaran (Hook Island, Whitehaven and Hill Inlet) → back to Airlie Beach → day trips by boat and jetski from Airlie → out by bus and train to Townsville.</p>
     <p>I didn't hire a car. Airlie Beach is walkable, the boats leave from the marina, and I used the airport shuttle from Proserpine on arrival.</p>
     <p>I was on my own until 9 May, when my travel companion joined me. From then on we shared the apartment.</p>
-
-    <h2>What it really cost</h2>
+    <h2 id="what-it-really-cost">What it really cost</h2>
     <p>Figures are in <strong>GBP</strong>, per person, unless I say otherwise. "Paid" means a real booking cost; "estimate" means it comes from my plan.</p>
     <div class="table-scroll">
       <table>
@@ -97,77 +214,13 @@
     <p>For comparison, my plan's daily estimates (stays, tours and food together) added up to about £1,305–1,820 per person for 4–11 May.</p>
     <p><strong>Without family or free stays:</strong> there were no family or free stays in the Whitsundays. I paid for every night, so your costs should be close to mine. I was solo for the first five nights. If you're travelling as a couple, the room and anything priced per boat or per jetski splits between you, which brings the per-person cost down. Tours priced per person (like the liveaboard) don't.</p>
     <p>The known total adds the flight (£86), shuttle (£10–13), Magnums (£56), Power Play (£333–366), half the jetski (£86) and half the apartment (£260). Conversions are rounded.</p>
-
-    <h2>Day by day</h2>
-
-    <div class="day">
-      <h3><span class="date">Day 1 · 4 May</span>Fly Brisbane → Proserpine</h3>
-      <div class="photos single"><img src="../img/whitsundays/airlie-beach-afternoon.jpg" alt="Airlie Beach at low tide, with yachts moored offshore and palm fronds framing the view" width="1200" height="900" loading="lazy"></div>
-      <p>A lovely breakfast in Brisbane (awful coffee), then the train to the airport. My bags were over the weight limit on all three counts: 3 kg over on the checked bag, 4 kg over on the carry-on and 3 kg over on the laptop bag. I talked my way past the check-in desk, got stopped at the gate, and somehow came out of it with a free upgrade to an exit-row seat. Into Airlie, sorted the airport transfer, dropped the bags and went for a Guinness.</p>
-      <p>The cheap hotel (Magnums) was what I expected: a room the size of a prison cell, right next to a nightclub. KC's was recommended to me by several people for dinner.</p>
-      <p class="tip"><strong>Tip:</strong> check your bags against the airline's weight limits before you go. I got lucky.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 2 · 5 May</span>Airlie Beach, then onto the boat</h3>
-      <div class="photos"><img src="../img/whitsundays/airlie-beach-sunrise.jpg" alt="Sunrise behind palm trees on Airlie Beach" width="1200" height="900" loading="lazy"><img src="../img/whitsundays/island-from-catamaran.jpg" alt="A small green island seen from the back deck of the catamaran" width="1200" height="900" loading="lazy"></div>
-      <p>Up at 5am for a walk along the beach to watch the sunrise. Checked out, went for a long walk, had a great fried breakfast, then sat round the lagoon for a couple of hours. Sushi, grabbed the bags and down to the marina to meet the catamaran (Power Play). By evening we were moored off Hook Island.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 3 · 6 May</span>Hill Inlet on a grey day</h3>
-      <div class="photos"><img src="../img/whitsundays/sunrise-hook-island.jpg" alt="Sunrise between two islands, seen from the bow of the catamaran" width="1200" height="900" loading="lazy"><img src="../img/whitsundays/hill-inlet-grey-day.jpg" alt="Hill Inlet under heavy grey cloud, the sand and water looking pale and flat" width="1200" height="900" loading="lazy"></div>
-      <p>Woke up moored between Hook Island and Whitsunday Island and watched the sunrise. Then an hour's motor to the inlet and the walk up to the Hill Inlet lookout. It was grey and overcast, then it rained. The colours were disappointing, but it is what it is.</p>
-      <p class="todo">Rich to update: the rest of this day on the liveaboard (snorkelling, Whitehaven Beach, the jacuzzi?).</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 4 · 7 May</span>Paddleboarding, back to Airlie</h3>
-      <p>Paddleboarding off the boat, then back to Airlie (the plan had us in around noon). That night I moved into the Marina View Apartment.</p>
-      <p class="todo">Rich to update: what this day was like, and your verdict on the liveaboard.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 5 · 8 May</span>Admin day</h3>
-      <div class="photos single"><img src="../img/whitsundays/airlie-foreshore-jetty.jpg" alt="A rocky foreshore and jetty at Airlie Beach on a sunny morning" width="900" height="1200" loading="lazy"></div>
-      <p>A day of sorting things out: cancelling and rebooking tours.</p>
-      <p class="todo">Rich to update: which tours were cancelled or rebooked, and why.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 6 · 9 May</span>Pickleball, and my travel companion arrives</h3>
-      <div class="photos"><img src="../img/whitsundays/marina-sunset.jpg" alt="Yacht masts silhouetted against an orange sunset at the marina" width="1200" height="900" loading="lazy"><img src="../img/whitsundays/heron-at-dusk.jpg" alt="A white heron standing in shallow water at dusk" width="900" height="1200" loading="lazy"></div>
-      <p>Up very early for the sunrise, then pickleball at 7am. A great crowd and good fun. A couple of hours of washing and admin at the apartment, then the bus to the airport to meet my travel companion. Bus back, a wander through town and a lovely sunset. We tried for pizza but the wait was too long, so we went for an Indian, which was just OK.</p>
-      <p>The plan had an afternoon ferry to Hamilton Island today. <span class="todo">Rich to update: did Hamilton Island happen, or was it dropped?</span></p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 7 · 10 May</span>Viper cancelled, fast boat to Whitehaven instead</h3>
-      <div class="photos"><img src="../img/whitsundays/whitehaven-sand-path.jpg" alt="A white sand path through the bush down to Whitehaven Beach" width="900" height="1200" loading="lazy"><img src="../img/whitsundays/whitehaven-driftwood.jpg" alt="Bleached driftwood on the white sand of Whitehaven Beach" width="900" height="1200" loading="lazy"></div>
-      <p>Viper cancelled because of the weather. I didn't tell my travel companion while she was travelling, so she wouldn't worry, and booked Ocean Explorer instead: one of the fast yellow RIBs (rigid inflatable boats). We'd been warned the weather was bad, but with no spare days we had no choice.</p>
-      <p>It turned out to be a right laugh. After sweet-talking the guide, I went ahead of the group and got some amazing shots of Whitehaven Beach with nobody on it. We did two snorkel stops, and my travel companion saw George, the big fish, and other large fish at one of them. On the way back she rode on the outside of the RIB on the good side; the two on the other side got absolutely soaked. We dodged the rain, jumped the waves in the twin-engine RIB and had a great time.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 8 · 11 May</span>Jetski tour</h3>
-      <div class="photos"><img src="../img/whitsundays/airlie-jetty-rocks.jpg" alt="Rocks and a jetty on the Airlie Beach waterfront under grey cloud" width="1200" height="900" loading="lazy"><img src="../img/whitsundays/jetski-island-view.jpg" alt="The front of a jetski heading across turquoise water towards a green island" width="900" height="1200" loading="lazy"></div>
-      <p>The Two Island Safari jetski tour (2 hours, round Daydream and South Molle Islands, at 12pm in the plan).</p>
-      <p class="todo">Rich to update: how the jetski tour went, and your verdict.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Travel out · 12 May</span>To Townsville</h3>
-      <p>The plan was the RailBus at about 5:45am to Proserpine, then the Spirit of Queensland train at 7:16am to Townsville. Industrial action delayed the trains and we left about 3 hours late. The rest of that day is on the <a href="../magnetic-island-mission-beach/">Magnetic Island and Mission Beach</a> page.</p>
-    </div>
-
-    <h2>Weather plan B</h2>
+    <h2 id="weather-plan-b">Weather plan B</h2>
     <ul>
       <li><strong>Reef day (10 May):</strong> Viper was cancelled because of the weather (and refunded). Plan B was Ocean Explorer, a fast RIB that still went to Whitehaven and did two snorkel stops. It was a great day. With no spare days, it was that or nothing.</li>
       <li><strong>Hill Inlet (6 May):</strong> grey and raining when we got to the lookout, so the colours were flat. I got another look on 10 May with the RIB, this time in sunshine (that's the photo at the top of this page). <span class="todo">Rich to update: what can you do on the liveaboard if the weather's bad?</span></li>
       <li><span class="todo">Rich to update: anything else that was swapped because of weather (the 8 May cancellations, Hamilton Island).</span></li>
     </ul>
-
-    <h2>Do this / skip this</h2>
+    <h2 id="do-this-skip-this">Do this / skip this</h2>
     <div class="verdict-lists">
       <section class="do">
         <h3>Do this</h3>
@@ -193,8 +246,8 @@
       </section>
     </div>
     <p class="todo">Rich to update: your verdict on the Power Play liveaboard, the jetski tour and the Marina View Apartment.</p>
-
-    <h2>Where I stayed</h2>
+    <h2 id="where-i-stayed">Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>Prices are what I paid for the room. I booked the hotels on Booking.com.</p>
     <div class="table-scroll">
       <table>
@@ -206,18 +259,25 @@
         </tbody>
       </table>
     </div>
+    </section>
+
+    <div id="builder-slot"></div>
 
     <p class="trip-nav">← <a href="../kgari/">K'gari</a> · <a href="../magnetic-island-mission-beach/">Magnetic Island and Mission Beach</a> →</p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js?v=20261215d"></script>
+  <script src="/site.js?v=20261215d"></script>
+  <script src="/area-page.js?v=20261215d"></script>
 </body>
 </html>

@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hobart, Bruny Island and Mt Field: with real costs | Proven Routes</title>
   <meta name="description" content="Hobart, Bruny Island and Mt Field, tested for real: what I did, what it cost, weather plan B, and what to do, do differently or skip.">
-  <link rel="stylesheet" href="../style.css?v=20261215d">
+  <link rel="stylesheet" href="../style.css?v=20261215e">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/hobart-bruny-mt-field.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,45 +39,145 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/tasmania/mount-wellington-view.jpg')">
+
+  <main>
+
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../tasmania/">← ← Back to the full loop</a> · <a href="../tasman-peninsula-port-arthur/">The Tasman Peninsula and Port Arthur →</a></p>
+        <h1>Hobart, Bruny Island and Mt Field</h1>
+        <div class="verdict"><strong>Verdict:</strong> <strong>Bruny Island:</strong> worth it, by car. <strong>Mt Field:</strong> worth it. <strong>Mount Wellington:</strong> impressive, but busy, and an hour is plenty.</div>
+      </div>
+    </section>
+
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
     <div class="wrap">
-      <h1>Hobart, Bruny Island and Mt Field</h1>
-      <p class="lede">Hobart and the Derwent from the top of Mount Wellington</p>
-    </div>
-  </section>
 
-  <main class="wrap">
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="Bruny Island: the Neck" data-lat="-43.276" data-lng="147.355" data-label="right" data-note="29 March. Ferry from Kettering, then drive the island. Worth it, by car.">
+        <img src="../img/tasmania/bruny-the-neck.jpg" alt="Bruny Island: the Neck" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> Bruny Island: the Neck</h3>
+          <p class="when">29 March · <a href="#day-2">read the day</a></p>
+          <p>Ferry from Kettering, then drive the island. Worth it, by car.</p>
+        </div>
+      </li>
+      <li class="place" id="place-2" data-n="2" data-name="Cape Bruny lighthouse" data-lat="-43.493" data-lng="147.145" data-label="left" data-note="29 March. I drove to the furthest point first and worked my way back.">
+        <img src="../img/tasmania/bruny-lighthouse.jpg" alt="Cape Bruny lighthouse" loading="lazy">
+        <div>
+          <h3><span class="n">2</span> Cape Bruny lighthouse</h3>
+          <p class="when">29 March · <a href="#day-2">read the day</a></p>
+          <p>I drove to the furthest point first and worked my way back.</p>
+        </div>
+      </li>
+      <li class="place" id="place-3" data-n="3" data-name="Adventure Bay" data-lat="-43.358" data-lng="147.33" data-label="right" data-note="29 March. A hike around the point to the top of a cliff.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">3</span> Adventure Bay</h3>
+          <p class="when">29 March · <a href="#day-2">read the day</a></p>
+          <p>A hike around the point to the top of a cliff.</p>
+        </div>
+      </li>
+      <li class="place" id="place-4" data-n="4" data-name="Mt Field: Russell Falls" data-lat="-42.674" data-lng="146.714" data-label="right" data-note="6 April. 2 hours walking to three waterfalls and some huge trees. Worth it.">
+        <img src="../img/tasmania/russell-falls.jpg" alt="Mt Field: Russell Falls" loading="lazy">
+        <div>
+          <h3><span class="n">4</span> Mt Field: Russell Falls</h3>
+          <p class="when">6 April · <a href="#day-3">read the day</a></p>
+          <p>2 hours walking to three waterfalls and some huge trees. Worth it.</p>
+        </div>
+      </li>
+      <li class="place" id="place-5" data-n="5" data-name="Mount Wellington" data-lat="-42.896" data-lng="147.237" data-label="left" data-note="6 April. Impressive, but busy. An hour is plenty.">
+        <img src="../img/tasmania/mount-wellington-view.jpg" alt="Mount Wellington" loading="lazy">
+        <div>
+          <h3><span class="n">5</span> Mount Wellington</h3>
+          <p class="when">6 April · <a href="#day-3">read the day</a></p>
+          <p>Impressive, but busy. An hour is plenty.</p>
+        </div>
+      </li>
+      <li class="place" id="place-6" data-n="6" data-name="Royal Tasmanian Botanical Gardens" data-lat="-42.865" data-lng="147.333" data-label="right" data-note="8 April. A couple of hours on the last morning.">
+        <img src="../img/tasmania/botanical-gardens.jpg" alt="Royal Tasmanian Botanical Gardens" loading="lazy">
+        <div>
+          <h3><span class="n">6</span> Royal Tasmanian Botanical Gardens</h3>
+          <p class="when">8 April · <a href="#day-5">read the day</a></p>
+          <p>A couple of hours on the last morning.</p>
+        </div>
+      </li>
+    </ol>
 
-    <div class="verdict"><strong>Verdict:</strong> <strong>Bruny Island:</strong> worth it, by car. <strong>Mt Field:</strong> worth it. <strong>Mount Wellington:</strong> impressive, but busy, and an hour is plenty.</div>
     <p class="todo">Rich to update: one line on Hobart itself (the city, MONA, the Botanical Gardens) for the verdict. Would you tell a visitor it's worth it, skip it, or do it differently?</p>
-
-    <ul class="facts">
-      <li>5 days across the loop (28, 29 Mar and 6, 7, 8 Apr)</li>
-      <li>Hire car</li>
-      <li>Solo</li>
-      <li>Booked tours: none</li>
-    </ul>
-
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
-
-    <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers Hobart, Bruny Island and Mt Field only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
 
     <p>This is one part of my <a href="../tasmania/">12-day Tasmania loop</a>. On the loop I started and finished in Hobart, so these days came at the start and the end.</p>
 
-    <h2>Days to allow</h2>
+    <h2 id="planning-it">Planning it</h2>
+    <div class="plan-grid">
+      <a class="plan-tile" href="#days-to-allow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span class="t-label">Time</span><strong>5 days across the loop (28, 29 Mar and 6, 7, 8 Apr)</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#getting-there-and-away"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 000-8H10a4 4 0 010-8h6"/></svg><span class="t-label">Getting around</span><strong>Hire car</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#where-i-stayed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span class="t-label">Who and where</span><strong>Solo</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#day-by-day"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span class="t-label">Booked</span><strong>Booked tours: none</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#what-it-really-cost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9c-.4-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.6M12 6v1.5M12 16.5V18"/></svg><span class="t-label">What it cost</span><strong>Every price I paid, in the currency I paid it</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#weather-plan-b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 01-.4-8A5.5 5.5 0 0117.3 8.6 3.7 3.7 0 0117 17z"/><path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/></svg><span class="t-label">If the weather turns</span><strong>What I swapped in, and what still ran</strong><span class="t-more">More →</span></a>
+    </div>
+
+    <h2 id="day-by-day">Day by day</h2>
+    <p class="section-note">Tap a day to open it and see all its photos.</p>
+    <p>These days are in the order I did them on the loop, so there's a gap between Day 2 and Day 3 while I went round the rest of the island.</p>
+
+    <div class="day" id="day-1">
+      <h3><span class="date">Day 1 · 28 March</span>Land in Hobart</h3>
+      <p>Evening flight, car pickup, then a short drive to the Kingston Hotel. Quiet evening.</p>
+    </div>
+
+    <div class="day" id="day-2">
+      <h3><span class="date">Day 2 · 29 March</span>Bruny Island</h3>
+      <div class="photos"><img src="../img/tasmania/bruny-the-neck.jpg" alt="The Neck on Bruny Island, a narrow strip of sand between two bays" width="1200" height="900" loading="lazy"><img src="../img/tasmania/bruny-lighthouse.jpg" alt="The white lighthouse at the far end of Bruny Island" width="900" height="1200" loading="lazy"></div>
+      <p>A short drive and a coffee got me to the Kettering ferry. I drove to the furthest point first, the lighthouse, and worked my way back. Then a walk on a beach I picked at random, and a hike around the point at Adventure Bay to the top of a cliff. Pizza on the way back to the ferry, then 2 hours' drive to the Lufra Hotel at Pirates Bay, Eaglehawk Neck. That stretch looked like Yellowstone.</p>
+      <p class="tip"><strong>Tip:</strong> phone signal on Bruny is awful.</p>
+      <p><strong>Verdict: worth it.</strong> There's a lot to see, but it's spread over a long distance. Starting at the furthest point and working back to the ferry meant I always knew how long the drive back would take. You need a car: I first planned to do it by bus, and I'm glad I didn't, because you'd be stuck waiting at each stop for the next one. A day was enough for me, though I can see why some people stay overnight.</p>
+    </div>
+
+    <div class="day" id="day-3">
+      <h3><span class="date">Day 3 · 6 April</span>Mt Field and Mount Wellington</h3>
+      <div class="photos"><img src="../img/tasmania/russell-falls.jpg" alt="Russell Falls in Mt Field National Park, framed by tree ferns" width="1200" height="900" loading="lazy"><img src="../img/tasmania/mount-wellington-view.jpg" alt="Hobart and the Derwent from the top of Mount Wellington" width="1200" height="900" loading="lazy"></div>
+      <p>The long one. 4 hours on a very windy road to Mt Field, 2 hours walking to three waterfalls and some huge trees, then 2 hours to the top of Mount Wellington for the view. Two nights at St Ives Apartments, Battery Point, Hobart.</p>
+      <p><strong>Verdict: Mt Field, worth it; Mount Wellington, an hour is plenty.</strong> The Mt Field waterfall walks were very nice and the more enjoyable part of the day. Mount Wellington was impressive and the views are very good, but it was busy and touristy, with few places to enjoy the view without being surrounded by people: the opposite of the rest of the trip. The drive up is simple, but you'd struggle to spend more than an hour at the top, so treat it as a short trip if you're based in Hobart.</p>
+    </div>
+
+    <div class="day" id="day-4">
+      <h3><span class="date">Day 4 · 7 April</span>Hobart, and no MONA</h3>
+      <p>I drove to MONA, only to find it's open Thursday to Monday, so it was shut. My mistake. Lucky I'd done Mount Wellington the day before, because it was now in cloud. I spent the day wandering round Hobart, then played pickleball an hour away.</p>
+    </div>
+
+    <div class="day" id="day-5">
+      <h3><span class="date">Day 5 · 8 April</span>Botanical Gardens, beach and fly out</h3>
+      <div class="photos"><img src="../img/tasmania/botanical-gardens.jpg" alt="A wooden bridge over the lily pond at the Royal Tasmanian Botanical Gardens" width="1200" height="900" loading="lazy"><img src="../img/tasmania/runway-planes.jpg" alt="A plane taking off over the end of the runway" width="900" height="1950" loading="lazy"></div>
+      <p>Breakfast at Sunbear (very nice) and a slow wander round the city. A couple of hours at the Royal Tasmanian Botanical Gardens. One last dirt road to a viewpoint, then lunch by the estuary, probably the best meal I had in Tasmania. Then a cold beer on the beach at the end of the runway, watching the planes take off, and a quick stop at a golf driving range on the way to the airport.</p>
+      <p class="tip"><strong>Tip:</strong> check your bags against the Jetstar weight limits before you leave.</p>
+    </div>
+
+    <section class="details-band" aria-labelledby="details-title">
+      <p class="details-kicker">More detail</p>
+      <h2 id="details-title" class="details-title">The details</h2>
+      <p class="details-sub">Getting there, what it really cost, the weather, my verdicts and where I stayed.</p>
+    <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers Hobart, Bruny Island and Mt Field only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
+    <h2 id="days-to-allow">Days to allow</h2>
     <p>On the loop I spent 5 days on this part: the evening I landed (28 March), Bruny Island (29 March), then Mt Field and Mount Wellington (6 April), a day in Hobart (7 April) and a last morning before my flight (8 April).</p>
     <ul>
       <li><strong>Bruny Island:</strong> a day was enough for me, though I can see why some people stay overnight.</li>
       <li><strong>Mt Field and Mount Wellington:</strong> I did both on one long day, after driving from Strahan. You'd struggle to spend more than an hour at the top of Mount Wellington.</li>
     </ul>
-
-    <h2>Getting there and away</h2>
+    <h2 id="getting-there-and-away">Getting there and away</h2>
     <p>I flew into Hobart on the evening of 28 March on one Qantas ticket from <a href="../sydney/">Sydney</a> via Melbourne. I picked up my hire car, a Mitsubishi Outlander booked through Turo, at Hobart Airport and drove to Kingston for the night. I flew out on the evening of 8 April, Hobart to the Gold Coast with Jetstar, and carried on to <a href="../gold-coast/">The Gold Coast</a>.</p>
     <p>For Bruny Island you need a car. I first planned to do it by bus and I'm glad I didn't: you'd be stuck waiting at each stop for the next one.</p>
     <p>Mt Field is a long drive from the west coast: 4 hours on a very windy road from Strahan. Don't drive Strahan → Mt Field → Hobart in one day like I did.</p>
     <p>This page is part of a loop, and the hire car came from Hobart. See the <a href="../tasmania/">full loop</a> for the rest of the route.</p>
-
-    <h2>What it really cost</h2>
+    <h2 id="what-it-really-cost">What it really cost</h2>
     <p>I travelled on my own, so every cost here is one person's and nothing was shared. I booked the hotels and flights in advance. Stays and the flight out are in <strong>GBP</strong>; the flights in and the parks pass are in <strong>Australian dollars (A$)</strong>.</p>
     <div class="table-scroll">
       <table>
@@ -101,49 +202,12 @@
       <li>Per person, travelling by bus, bike or on foot: A$49.20.</li>
     </ul>
     <p>Prices go up each year with inflation, so check before you buy.</p>
-
-    <h2>Day by day</h2>
-    <p>These days are in the order I did them on the loop, so there's a gap between Day 2 and Day 3 while I went round the rest of the island.</p>
-
-    <div class="day">
-      <h3><span class="date">Day 1 · 28 March</span>Land in Hobart</h3>
-      <p>Evening flight, car pickup, then a short drive to the Kingston Hotel. Quiet evening.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 2 · 29 March</span>Bruny Island</h3>
-      <div class="photos"><img src="../img/tasmania/bruny-the-neck.jpg" alt="The Neck on Bruny Island, a narrow strip of sand between two bays" width="1200" height="900" loading="lazy"><img src="../img/tasmania/bruny-lighthouse.jpg" alt="The white lighthouse at the far end of Bruny Island" width="900" height="1200" loading="lazy"></div>
-      <p>A short drive and a coffee got me to the Kettering ferry. I drove to the furthest point first, the lighthouse, and worked my way back. Then a walk on a beach I picked at random, and a hike around the point at Adventure Bay to the top of a cliff. Pizza on the way back to the ferry, then 2 hours' drive to the Lufra Hotel at Pirates Bay, Eaglehawk Neck. That stretch looked like Yellowstone.</p>
-      <p class="tip"><strong>Tip:</strong> phone signal on Bruny is awful.</p>
-      <p><strong>Verdict: worth it.</strong> There's a lot to see, but it's spread over a long distance. Starting at the furthest point and working back to the ferry meant I always knew how long the drive back would take. You need a car: I first planned to do it by bus, and I'm glad I didn't, because you'd be stuck waiting at each stop for the next one. A day was enough for me, though I can see why some people stay overnight.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 3 · 6 April</span>Mt Field and Mount Wellington</h3>
-      <div class="photos"><img src="../img/tasmania/russell-falls.jpg" alt="Russell Falls in Mt Field National Park, framed by tree ferns" width="1200" height="900" loading="lazy"><img src="../img/tasmania/mount-wellington-view.jpg" alt="Hobart and the Derwent from the top of Mount Wellington" width="1200" height="900" loading="lazy"></div>
-      <p>The long one. 4 hours on a very windy road to Mt Field, 2 hours walking to three waterfalls and some huge trees, then 2 hours to the top of Mount Wellington for the view. Two nights at St Ives Apartments, Battery Point, Hobart.</p>
-      <p><strong>Verdict: Mt Field, worth it; Mount Wellington, an hour is plenty.</strong> The Mt Field waterfall walks were very nice and the more enjoyable part of the day. Mount Wellington was impressive and the views are very good, but it was busy and touristy, with few places to enjoy the view without being surrounded by people: the opposite of the rest of the trip. The drive up is simple, but you'd struggle to spend more than an hour at the top, so treat it as a short trip if you're based in Hobart.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 4 · 7 April</span>Hobart, and no MONA</h3>
-      <p>I drove to MONA, only to find it's open Thursday to Monday, so it was shut. My mistake. Lucky I'd done Mount Wellington the day before, because it was now in cloud. I spent the day wandering round Hobart, then played pickleball an hour away.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 5 · 8 April</span>Botanical Gardens, beach and fly out</h3>
-      <div class="photos"><img src="../img/tasmania/botanical-gardens.jpg" alt="A wooden bridge over the lily pond at the Royal Tasmanian Botanical Gardens" width="1200" height="900" loading="lazy"><img src="../img/tasmania/runway-planes.jpg" alt="A plane taking off over the end of the runway" width="900" height="1950" loading="lazy"></div>
-      <p>Breakfast at Sunbear (very nice) and a slow wander round the city. A couple of hours at the Royal Tasmanian Botanical Gardens. One last dirt road to a viewpoint, then lunch by the estuary, probably the best meal I had in Tasmania. Then a cold beer on the beach at the end of the runway, watching the planes take off, and a quick stop at a golf driving range on the way to the airport.</p>
-      <p class="tip"><strong>Tip:</strong> check your bags against the Jetstar weight limits before you leave.</p>
-    </div>
-
-    <h2>Weather plan B</h2>
+    <h2 id="weather-plan-b">Weather plan B</h2>
     <ul>
       <li><strong>Mount Wellington:</strong> go up on the first clear day you have in Hobart. It was in cloud the next day.</li>
     </ul>
     <p class="todo">Rich to update: was there a plan B for Bruny Island or Mt Field if the weather turned, for example a swap for a wet day in Hobart?</p>
-
-    <h2>Do this / skip this</h2>
+    <h2 id="do-this-skip-this">Do this / skip this</h2>
     <div class="verdict-lists">
       <section class="do">
         <h3>Do this</h3>
@@ -162,8 +226,8 @@
         </ul>
       </section>
     </div>
-
-    <h2>Where I stayed</h2>
+    <h2 id="where-i-stayed">Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>Prices are what I paid for the room. I was on my own, so a couple sharing would pay half each. I booked both of these on Booking.com.</p>
     <div class="table-scroll">
       <table>
@@ -175,18 +239,25 @@
         </tbody>
       </table>
     </div>
+    </section>
+
+    <div id="builder-slot"></div>
 
     <p class="trip-nav"><a href="../tasmania/">← Back to the full loop</a> · <a href="../tasman-peninsula-port-arthur/">The Tasman Peninsula and Port Arthur</a> →</p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js?v=20261215d"></script>
+  <script src="/site.js?v=20261215d"></script>
+  <script src="/area-page.js?v=20261215d"></script>
 </body>
 </html>

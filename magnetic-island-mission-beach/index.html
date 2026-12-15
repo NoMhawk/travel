@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Magnetic Island and Mission Beach: five days without a car | Proven Routes</title>
   <meta name="description" content="Five days from Airlie Beach to Magnetic Island, Mission Beach and Tully River rafting, tested for real: what it cost, weather plan B and what to do differently.">
-  <link rel="stylesheet" href="../style.css?v=20261215d">
+  <link rel="stylesheet" href="../style.css?v=20261215e">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/magnetic-island-mission-beach.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,33 +39,129 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/magnetic-island-cairns-port-douglas/cover-magnetic-forts-walk.jpg')">
+
+  <main>
+
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../whitsundays/">← The Whitsundays</a> · <a href="../cairns/">Cairns →</a></p>
+        <h1>Magnetic Island and Mission Beach: five days without a car</h1>
+        <div class="verdict"><strong>Verdict:</strong> <span class="todo">Rich to update: one-line verdict for Magnetic Island, Mission Beach and the rafting.</span></div>
+      </div>
+    </section>
+
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
     <div class="wrap">
-      <h1>Magnetic Island and Mission Beach: five days without a car</h1>
-      <p class="lede">Looking down on a bay in Magnetic Island National Park</p>
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="Magnetic Island" data-lat="-19.145" data-lng="146.84" data-label="right" data-note="12 to 14 May. Koalas, rock-wallabies and 26,000 steps.">
+        <img src="../img/magnetic-island-cairns-port-douglas/magnetic-koala.jpg" alt="Magnetic Island" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> Magnetic Island</h3>
+          <p class="when">12 to 14 May · <a href="#day-2">read the day</a></p>
+          <p>Koalas, rock-wallabies and 26,000 steps.</p>
+        </div>
+      </li>
+      <li class="place" id="place-2" data-n="2" data-name="Townsville" data-lat="-19.259" data-lng="146.817" data-label="left" data-note="12 and 14 May. Train in, ferry across, then the Premier bus south.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">2</span> Townsville</h3>
+          <p class="when">12 and 14 May · <a href="#day-1">read the day</a></p>
+          <p>Train in, ferry across, then the Premier bus south.</p>
+        </div>
+      </li>
+      <li class="place" id="place-3" data-n="3" data-name="Mission Beach" data-lat="-17.87" data-lng="146.106" data-label="right" data-note="14 to 16 May. A rain day, rock-wallabies at sunrise and a soggy cassowary hunt.">
+        <img src="../img/magnetic-island-cairns-port-douglas/mission-beach-storm.jpg" alt="Mission Beach" loading="lazy">
+        <div>
+          <h3><span class="n">3</span> Mission Beach</h3>
+          <p class="when">14 to 16 May · <a href="#day-4">read the day</a></p>
+          <p>A rain day, rock-wallabies at sunrise and a soggy cassowary hunt.</p>
+        </div>
+      </li>
+      <li class="place" id="place-4" data-n="4" data-name="Dunk Island" data-lat="-17.94" data-lng="146.15" data-label="right" data-note="15 May. The reef trip was cancelled by the weather.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">4</span> Dunk Island</h3>
+          <p class="when">15 May · <a href="#day-4">read the day</a></p>
+          <p>The reef trip was cancelled by the weather.</p>
+        </div>
+      </li>
+      <li class="place" id="place-5" data-n="5" data-name="Tully River rafting" data-lat="-17.77" data-lng="145.65" data-label="left" data-note="16 May. Ace, and it still ran after heavy rain.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">5</span> Tully River rafting</h3>
+          <p class="when">16 May · <a href="#day-5">read the day</a></p>
+          <p>Ace, and it still ran after heavy rain.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2 id="planning-it">Planning it</h2>
+    <div class="plan-grid">
+      <a class="plan-tile" href="#days-to-allow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span class="t-label">Time</span><strong>5 days (12 to 16 May)</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#getting-there-and-away"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 000-8H10a4 4 0 010-8h6"/></svg><span class="t-label">Getting around</span><strong>No car: train, ferries, buses, taxis</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#where-i-stayed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span class="t-label">Who and where</span><strong>With my travel companion</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#day-by-day"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span class="t-label">Booked</span><strong>Booked tours: Magnetic Island Discovery Tour, Reef &amp; Island Tour (cancelled), Tully River rafting</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#what-it-really-cost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9c-.4-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.6M12 6v1.5M12 16.5V18"/></svg><span class="t-label">What it cost</span><strong>Every price I paid, in the currency I paid it</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#weather-plan-b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 01-.4-8A5.5 5.5 0 0117.3 8.6 3.7 3.7 0 0117 17z"/><path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/></svg><span class="t-label">If the weather turns</span><strong>What I swapped in, and what still ran</strong><span class="t-more">More →</span></a>
     </div>
-  </section>
 
-  <main class="wrap">
+    <h2 id="day-by-day">Day by day</h2>
+    <p class="section-note">Tap a day to open it and see all its photos.</p>
 
-    <div class="verdict"><strong>Verdict:</strong> <span class="todo">Rich to update: one-line verdict for Magnetic Island, Mission Beach and the rafting.</span></div>
+    <div class="day" id="day-1">
+      <h3><span class="date">Day 1 · 12 May</span>Airlie Beach to Magnetic Island</h3>
+      <div class="photos single"><img src="../img/magnetic-island-cairns-port-douglas/magnetic-rock-wallaby.jpg" alt="A rock-wallaby sitting on the grass on Magnetic Island at dusk" width="900" height="1200" loading="lazy"></div>
+      <p>The plan was an early bus to the station, the train to Townsville, then the ferry. Industrial action meant the trains were delayed, which meant the bus didn't work, so we had to cancel our Uber and pay a penalty. That happened twice. We finally got on the train 3 hours late, then had an easy 4-hour ride to Townsville. I booked a taxi to the wrong ferry terminal, but after a bumpy crossing we made it to the island.</p>
+      <p>There were no taxis and the bus was full, so we walked 25 minutes with all the bags. One suitcase wheel broke almost straight away. I ended up carrying half the bags, dropping them off, then going back for the rest, sweating like mad.</p>
+      <p>The vintage caravan I'd booked at Vintage Coral Green was nice, the evening meal was lush, and we went to see the rock-wallabies, which was cute.</p>
+      <p class="tip"><strong>Tip:</strong> on Magnetic Island, don't count on a taxi or a seat on the bus when the ferry comes in. Pack so you can walk with your bags.</p>
+    </div>
 
-    <ul class="facts">
-      <li>5 days (12 to 16 May)</li>
-      <li>No car: train, ferries, buses, taxis</li>
-      <li>With my travel companion</li>
-      <li>Booked tours: Magnetic Island Discovery Tour, Reef &amp; Island Tour (cancelled), Tully River rafting</li>
-    </ul>
+    <div class="day" id="day-2">
+      <h3><span class="date">Day 2 · 13 May</span>Magnetic Island</h3>
+      <div class="photos"><img src="../img/magnetic-island-cairns-port-douglas/magnetic-beach-swing-sunrise.jpg" alt="A rope swing hanging from a tree over the beach at sunrise on Magnetic Island" width="1200" height="900" loading="lazy"><img src="../img/magnetic-island-cairns-port-douglas/magnetic-koala.jpg" alt="A wild koala asleep in the fork of a tree on Magnetic Island" width="900" height="1200" loading="lazy"></div>
+      <p>Koalas, rock-wallabies and 26,000 steps.</p>
+      <p>I had booked the Magnetic Island Discovery Tour (snorkel and paddleboard) for this morning. <span class="book pending">Viator (link coming)</span></p>
+      <p class="todo">Rich to update: which walk did you do, and did the Discovery Tour go ahead?</p>
+    </div>
 
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
+    <div class="day" id="day-3">
+      <h3><span class="date">Day 3 · 14 May</span>Magnetic Island to Mission Beach</h3>
+      <div class="photos single"><img src="../img/magnetic-island-cairns-port-douglas/magnetic-wallabies-sunrise.jpg" alt="Two rock-wallabies grazing on the grass at sunrise" width="900" height="1200" loading="lazy"></div>
+      <p>More rail strikes, so more buses. The plan was an early ferry to Townsville, the train to Tully and a taxi to Mission Beach, staying at the Rainforest Motel. I booked the Premier bus from Townsville to Mission Beach (Wongaling) instead, 13:50 to 17:20.</p>
+      <p class="todo">Rich to update: how the journey actually went.</p>
+    </div>
 
+    <div class="day" id="day-4">
+      <h3><span class="date">Day 4 · 15 May</span>The rain day at Mission Beach</h3>
+      <div class="photos"><img src="../img/magnetic-island-cairns-port-douglas/mission-beach-storm.jpg" alt="Grey skies over an empty beach lined with rainforest at Mission Beach" width="1200" height="900" loading="lazy"><img src="../img/magnetic-island-cairns-port-douglas/licuala-fan-palms.jpg" alt="Looking up at giant fan palms in the rainforest near Mission Beach" width="900" height="1200" loading="lazy"></div>
+      <p>The snorkelling trip to Beaver Reef and Dunk Island was cancelled because of the weather. Even the ferry stopped. We had a lovely morning with rock-wallabies at sunrise, then it poured all morning. When it eased, we took a taxi to the rainforest and did two laps looking for cassowaries. None for us, but we did get soaked. Another taxi home and a nice evening meal finished a funny, unplanned day.</p>
+    </div>
+
+    <div class="day" id="day-5">
+      <h3><span class="date">Day 5 · 16 May</span>Tully River rafting, then Cairns</h3>
+      <div class="photos single"><img src="../img/magnetic-island-cairns-port-douglas/mission-beach-palm-sunrise.jpg" alt="Palm trees silhouetted against the sunrise on Mission Beach" width="1200" height="900" loading="lazy"></div>
+      <p>After two days of rain we thought the rafting would be off, and we were surprised it went ahead. First, a 3-hour beach walk in blazing sun, then check-out and a great breakfast before the bus to Tully. We met everyone after lunch and went up the hill to the river.</p>
+      <p>The river was so high that the normal grade 4 had turned into grade 6, so we had to get in a few waterfalls further down than normal. We had an ace 3 hours paddling, falling in and seeing the views. I managed to get us a lift to Cairns via the pub, which turned out perfectly. The Abbott Boutique Hotel was really nice when we finally got there at 9:30pm.</p>
+    </div>
+
+    <section class="details-band" aria-labelledby="details-title">
+      <p class="details-kicker">More detail</p>
+      <h2 id="details-title" class="details-title">The details</h2>
+      <p class="details-sub">Getting there, what it really cost, the weather, my verdicts and where I stayed.</p>
     <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers Magnetic Island and Mission Beach only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
-
-    <h2>Days to allow</h2>
+    <h2 id="days-to-allow">Days to allow</h2>
     <p><strong>I took 5 days</strong>, from 12 May (travel from Airlie Beach, train to Townsville, ferry to Magnetic Island) to 16 May (Tully River rafting, ending with a drop-off in Cairns). That's 4 nights: 2 on Magnetic Island and 2 at Mission Beach.</p>
     <p>There was something booked on almost every day, and the weather took out one of them. Two travel days went badly because of rail strikes, so leave slack around the train.</p>
-
-    <h2>Getting there and away</h2>
+    <h2 id="getting-there-and-away">Getting there and away</h2>
     <p>I came from <a href="../whitsundays/">the Whitsundays</a>. I did this whole stretch without a hire car: trains, ferries, buses, taxis and tour pickups. That worked, but only just. Queensland rail strikes hit both of my train days, and on Magnetic Island there were no taxis and the bus was full when we arrived.</p>
     <ul>
       <li><strong>Airlie Beach to Townsville (12 May):</strong> a RailBus to Proserpine station, then the train to Townsville (about a 4-hour ride). Strikes delayed the trains and we got on 3 hours late. Then the ferry to Magnetic Island.</li>
@@ -72,8 +169,7 @@
       <li><strong>Mission Beach to Cairns (16 May):</strong> the bus to Tully for the rafting, then a lift to Cairns from there (see Day 5).</li>
     </ul>
     <p>Next, I went on to <a href="../cairns/">Cairns</a>.</p>
-
-    <h2>What it really cost</h2>
+    <h2 id="what-it-really-cost">What it really cost</h2>
     <p>I did this trip with my travel companion, so the rooms were shared between two. Tours are per person unless I say "total". Prices in <strong>A$</strong> are what I paid in Australian dollars, prices in <strong>£</strong> are what I paid in pounds, and one tour was booked in US dollars. I haven't converted anything.</p>
     <div class="table-scroll">
       <table>
@@ -92,54 +188,13 @@
     <p>The A$627.50 adds up as A$261 + A$16.50 + A$70 + A$280.</p>
     <p class="todo">Rich to update: did you get a refund for the cancelled Dunk Island trip? What was the cash surcharge at Vintage Coral Green? What did you spend on food and taxis in these 5 days?</p>
     <p><strong>Without family or free stays:</strong> there were no family or free stays on this trip. I paid for every night, so your costs should be close to mine. The rooms were shared between two of us, so if you travel alone you'd pay the whole room price, which roughly doubles the room line. Tours are priced per person, so they don't change much either way.</p>
-
-    <h2>Day by day</h2>
-
-    <div class="day">
-      <h3><span class="date">Day 1 · 12 May</span>Airlie Beach to Magnetic Island</h3>
-      <div class="photos single"><img src="../img/magnetic-island-cairns-port-douglas/magnetic-rock-wallaby.jpg" alt="A rock-wallaby sitting on the grass on Magnetic Island at dusk" width="900" height="1200" loading="lazy"></div>
-      <p>The plan was an early bus to the station, the train to Townsville, then the ferry. Industrial action meant the trains were delayed, which meant the bus didn't work, so we had to cancel our Uber and pay a penalty. That happened twice. We finally got on the train 3 hours late, then had an easy 4-hour ride to Townsville. I booked a taxi to the wrong ferry terminal, but after a bumpy crossing we made it to the island.</p>
-      <p>There were no taxis and the bus was full, so we walked 25 minutes with all the bags. One suitcase wheel broke almost straight away. I ended up carrying half the bags, dropping them off, then going back for the rest, sweating like mad.</p>
-      <p>The vintage caravan I'd booked at Vintage Coral Green was nice, the evening meal was lush, and we went to see the rock-wallabies, which was cute.</p>
-      <p class="tip"><strong>Tip:</strong> on Magnetic Island, don't count on a taxi or a seat on the bus when the ferry comes in. Pack so you can walk with your bags.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 2 · 13 May</span>Magnetic Island</h3>
-      <div class="photos"><img src="../img/magnetic-island-cairns-port-douglas/magnetic-beach-swing-sunrise.jpg" alt="A rope swing hanging from a tree over the beach at sunrise on Magnetic Island" width="1200" height="900" loading="lazy"><img src="../img/magnetic-island-cairns-port-douglas/magnetic-koala.jpg" alt="A wild koala asleep in the fork of a tree on Magnetic Island" width="900" height="1200" loading="lazy"></div>
-      <p>Koalas, rock-wallabies and 26,000 steps.</p>
-      <p>I had booked the Magnetic Island Discovery Tour (snorkel and paddleboard) for this morning. <span class="book pending">Viator (link coming)</span></p>
-      <p class="todo">Rich to update: which walk did you do, and did the Discovery Tour go ahead?</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 3 · 14 May</span>Magnetic Island to Mission Beach</h3>
-      <div class="photos single"><img src="../img/magnetic-island-cairns-port-douglas/magnetic-wallabies-sunrise.jpg" alt="Two rock-wallabies grazing on the grass at sunrise" width="900" height="1200" loading="lazy"></div>
-      <p>More rail strikes, so more buses. The plan was an early ferry to Townsville, the train to Tully and a taxi to Mission Beach, staying at the Rainforest Motel. I booked the Premier bus from Townsville to Mission Beach (Wongaling) instead, 13:50 to 17:20.</p>
-      <p class="todo">Rich to update: how the journey actually went.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 4 · 15 May</span>The rain day at Mission Beach</h3>
-      <div class="photos"><img src="../img/magnetic-island-cairns-port-douglas/mission-beach-storm.jpg" alt="Grey skies over an empty beach lined with rainforest at Mission Beach" width="1200" height="900" loading="lazy"><img src="../img/magnetic-island-cairns-port-douglas/licuala-fan-palms.jpg" alt="Looking up at giant fan palms in the rainforest near Mission Beach" width="900" height="1200" loading="lazy"></div>
-      <p>The snorkelling trip to Beaver Reef and Dunk Island was cancelled because of the weather. Even the ferry stopped. We had a lovely morning with rock-wallabies at sunrise, then it poured all morning. When it eased, we took a taxi to the rainforest and did two laps looking for cassowaries. None for us, but we did get soaked. Another taxi home and a nice evening meal finished a funny, unplanned day.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 5 · 16 May</span>Tully River rafting, then Cairns</h3>
-      <div class="photos single"><img src="../img/magnetic-island-cairns-port-douglas/mission-beach-palm-sunrise.jpg" alt="Palm trees silhouetted against the sunrise on Mission Beach" width="1200" height="900" loading="lazy"></div>
-      <p>After two days of rain we thought the rafting would be off, and we were surprised it went ahead. First, a 3-hour beach walk in blazing sun, then check-out and a great breakfast before the bus to Tully. We met everyone after lunch and went up the hill to the river.</p>
-      <p>The river was so high that the normal grade 4 had turned into grade 6, so we had to get in a few waterfalls further down than normal. We had an ace 3 hours paddling, falling in and seeing the views. I managed to get us a lift to Cairns via the pub, which turned out perfectly. The Abbott Boutique Hotel was really nice when we finally got there at 9:30pm.</p>
-    </div>
-
-    <h2>Weather plan B</h2>
+    <h2 id="weather-plan-b">Weather plan B</h2>
     <ul>
       <li><strong>Dunk Island and Beaver Reef (15 May):</strong> cancelled by the weather, and the ferry stopped too. Plan B was a taxi to the rainforest to look for cassowaries in the rain. We got soaked and saw none.</li>
       <li><strong>Tully River rafting (16 May):</strong> it still ran after two days of rain. The river was much higher than normal (grade 6 instead of grade 4), so we got in further down. Expect a rougher ride after rain.</li>
       <li><span class="todo">Rich to update: what would you swap in on Magnetic Island if it rained there?</span></li>
     </ul>
-
-    <h2>Do this / skip this</h2>
+    <h2 id="do-this-skip-this">Do this / skip this</h2>
     <div class="verdict-lists">
       <section class="do">
         <h3>Do this</h3>
@@ -163,8 +218,8 @@
         </ul>
       </section>
     </div>
-
-    <h2>Where I stayed</h2>
+    <h2 id="where-i-stayed">Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>Prices are what I paid for the room, shared between two of us, so the per-person cost is half. I booked these on Booking.com.</p>
     <div class="table-scroll">
       <table>
@@ -177,18 +232,25 @@
     </div>
     <p class="todo">Rich to update: the cash surcharge at Vintage Coral Green, and what you thought of the Rainforest Motel.</p>
     <p class="todo">Rich to update: was the Tully River rafting booked via Viator or direct? The link will be added once that's confirmed.</p>
+    </section>
+
+    <div id="builder-slot"></div>
 
     <p class="trip-nav">← <a href="../whitsundays/">Previous trip along the coast: The Whitsundays</a> · <a href="../cairns/">Next trip: Cairns</a> →</p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js?v=20261215d"></script>
+  <script src="/site.js?v=20261215d"></script>
+  <script src="/area-page.js?v=20261215d"></script>
 </body>
 </html>

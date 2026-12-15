@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Sunshine Coast and Noosa: my favourite area of the trip | Proven Routes</title>
   <meta name="description" content="The Sunshine Coast and Noosa, tested for real: a coastal walk, stand-up paddle surfing and an Everglades kayak, what it actually cost, where I stayed, weather plan B, and what to do or do differently.">
-  <link rel="stylesheet" href="../style.css?v=20261215d">
+  <link rel="stylesheet" href="../style.css?v=20261215e">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/sunshine-coast-noosa.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,35 +39,130 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/sunshine-coast-kgari/noosa-national-park-bay.jpg')">
+
+  <main>
+
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../brisbane/">← Previous trip along the coast</a> · <a href="../kgari/">Next trip →</a></p>
+        <h1>The Sunshine Coast and Noosa: beaches, a coastal walk and a kayak</h1>
+        <div class="verdict"><strong>Verdict:</strong> Worth it. This was my favourite area of the whole trip, and I could 100% see myself living on the Sunshine Coast or in Noosa.</div>
+      </div>
+    </section>
+
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
     <div class="wrap">
-      <h1>The Sunshine Coast and Noosa: beaches, a coastal walk and a kayak</h1>
-      <p class="lede">A rocky bay and headland on the Noosa coastal walk</p>
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="Maroochydore and Alexandra Headland" data-lat="-26.672" data-lng="153.105" data-label="right" data-note="23 to 26 April. Beach walks and a rainy weekend with a friend.">
+        <img src="../img/gold-coast-byron/sunshine-coast-rocks.jpg" alt="Maroochydore and Alexandra Headland" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> Maroochydore and Alexandra Headland</h3>
+          <p class="when">23 to 26 April · <a href="#day-2">read the day</a></p>
+          <p>Beach walks and a rainy weekend with a friend.</p>
+        </div>
+      </li>
+      <li class="place" id="place-2" data-n="2" data-name="Noosa National Park coastal walk" data-lat="-26.384" data-lng="153.101" data-label="right" data-note="30 April. A lovely hike along the coast and through rainforest.">
+        <img src="../img/sunshine-coast-kgari/noosa-national-park-bay.jpg" alt="Noosa National Park coastal walk" loading="lazy">
+        <div>
+          <h3><span class="n">2</span> Noosa National Park coastal walk</h3>
+          <p class="when">30 April · <a href="#day-4">read the day</a></p>
+          <p>A lovely hike along the coast and through rainforest.</p>
+        </div>
+      </li>
+      <li class="place" id="place-3" data-n="3" data-name="Noosa Main Beach" data-lat="-26.387" data-lng="153.088" data-label="left" data-note="1 May. Stand-up paddle surfing from a hire stand on the sand.">
+        <img src="../img/sunshine-coast-kgari/noosa-main-beach-overcast.jpg" alt="Noosa Main Beach" loading="lazy">
+        <div>
+          <h3><span class="n">3</span> Noosa Main Beach</h3>
+          <p class="when">1 May · <a href="#day-5">read the day</a></p>
+          <p>Stand-up paddle surfing from a hire stand on the sand.</p>
+        </div>
+      </li>
+      <li class="place" id="place-4" data-n="4" data-name="Noosa Everglades" data-lat="-26.24" data-lng="153.01" data-label="right" data-note="2 May. A kayak tour with Kanu Kapers, in the rain.">
+        <img src="../img/sunshine-coast-kgari/noosa-everglades-kayak.jpg" alt="Noosa Everglades" loading="lazy">
+        <div>
+          <h3><span class="n">4</span> Noosa Everglades</h3>
+          <p class="when">2 May · <a href="#day-6">read the day</a></p>
+          <p>A kayak tour with Kanu Kapers, in the rain.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2 id="planning-it">Planning it</h2>
+    <div class="plan-grid">
+      <a class="plan-tile" href="#days-to-allow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span class="t-label">Time</span><strong>10 days, 24 April to 3 May, including the K'gari tour and a night in Brisbane</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#getting-there-and-away"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 000-8H10a4 4 0 010-8h6"/></svg><span class="t-label">Getting around</span><strong>Coach, local buses and a friend's lift, no hire car</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#where-i-stayed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span class="t-label">Who and where</span><strong>Solo, with a friend on the Sunshine Coast</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#day-by-day"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span class="t-label">Booked</span><strong>1 booked tour here: the Everglades kayak (the K'gari tour has its own page)</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#what-it-really-cost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9c-.4-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.6M12 6v1.5M12 16.5V18"/></svg><span class="t-label">What it cost</span><strong>Every price I paid, in the currency I paid it</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#weather-plan-b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 01-.4-8A5.5 5.5 0 0117.3 8.6 3.7 3.7 0 0117 17z"/><path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/></svg><span class="t-label">If the weather turns</span><strong>What I swapped in, and what still ran</strong><span class="t-more">More →</span></a>
     </div>
-  </section>
 
-  <main class="wrap">
+    <h2 id="day-by-day">Day by day</h2>
+    <p class="section-note">Tap a day to open it and see all its photos.</p>
 
-    <div class="verdict"><strong>Verdict:</strong> Worth it. This was my favourite area of the whole trip, and I could 100% see myself living on the Sunshine Coast or in Noosa.</div>
+    <div class="day" id="day-1">
+      <h3><span class="date">Day 1 · 23 April</span>Coach to the Sunshine Coast</h3>
+      <div class="photos single"><img src="../img/gold-coast-byron/sunshine-coast-rocks.jpg" alt="Flat rocks and sand along the Sunshine Coast shoreline under a big sky" width="1200" height="900" loading="lazy"></div>
+      <p>I got to the Sunshine Coast by coach from Brisbane and spent that night at Oaks Sunshine Coast Seaforth Resort (A$192.60, booked on Booking.com). It was fine.</p>
+    </div>
 
-    <ul class="facts">
-      <li>10 days, 24 April to 3 May, including the K'gari tour and a night in Brisbane</li>
-      <li>Coach, local buses and a friend's lift, no hire car</li>
-      <li>Solo, with a friend on the Sunshine Coast</li>
-      <li>1 booked tour here: the Everglades kayak (the K'gari tour has its own page)</li>
-    </ul>
+    <div class="day" id="day-2">
+      <h3><span class="date">Days 2–4 · 24–26 April</span>Sunshine Coast, with a friend</h3>
+      <div class="photos"><img src="../img/sunshine-coast-kgari/sunshine-coast-beach.jpg" alt="A wide sandy beach on the Sunshine Coast under a blue sky" width="1200" height="900" loading="lazy"><img src="../img/sunshine-coast-kgari/sunshine-coast-hill-view.jpg" alt="The Sunshine Coast shoreline seen from a bushy hilltop under big clouds" width="1200" height="900" loading="lazy"></div>
+      <p>After the best breakfast I'd had all trip, I spent a couple of hours wandering up the beach. Then my friend picked me up for coffee, a wander, lunch and a swim in the sea, and a really nice burger at Grill'd in the evening.</p>
+      <p>The weekend was rainy, and mostly catch-up time with some shopping. When the weather broke I managed a couple of walks up some pretty hills. On 26 April my friend drove me to Noosa, I packed for the tour and found a steak dinner. Night at Villa Noosa Hotel.</p>
+    </div>
 
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
+    <p><em>27 to 29 April: the 3-day K'gari tour. See the <a href="../kgari/">K'gari</a> page.</em></p>
 
+    <div class="day" id="day-3">
+      <h3><span class="date">Day 5 · 29 April, evening</span>Back in Noosa</h3>
+      <p>Back from K'gari, I spent the night at Noosa Lakes Resort, which I really liked.</p>
+    </div>
+
+    <div class="day" id="day-4">
+      <h3><span class="date">Day 6 · 30 April</span>Noosa coastal walk</h3>
+      <div class="photos"><img src="../img/sunshine-coast-kgari/noosa-national-park-bay.jpg" alt="A rocky bay and headland on the Noosa coastal walk" width="1200" height="900" loading="lazy"><img src="../img/sunshine-coast-kgari/noosa-coastal-rocks.jpg" alt="Waves breaking on dark rocks below the Noosa coastal path" width="900" height="1200" loading="lazy"></div>
+      <p>I was shattered, so I had a semi-chilled day. I caught the bus into Noosa Heads and did a lovely hike along the coast and through rainforest. A marginal lunch at the RSL and a wander round Noosa. Then a 40-minute bus to pickleball (good games), and I blagged a lift back.</p>
+    </div>
+
+    <div class="day" id="day-5">
+      <h3><span class="date">Day 7 · 1 May</span>Stand-up paddle surfing</h3>
+      <div class="photos single"><img src="../img/sunshine-coast-kgari/noosa-main-beach-overcast.jpg" alt="A sandy beach in Noosa under heavy cloud, with surfers in the water" width="1200" height="900" loading="lazy"></div>
+      <p><strong>Great day.</strong> I hired a stand-up paddleboard straight off the beach from a woman running a hire stand on the sand. She was very friendly and helpful. I took the board out into the surf. It worked a treat and I caught loads of waves. It was overcast, so I didn't burn. Lunch at the local surf club was the best food I'd had yet: spaghetti with grilled chicken. In the afternoon I wandered to the shops to replace my GoPro, and went for a DJI instead.</p>
+    </div>
+
+    <div class="day" id="day-6">
+      <h3><span class="date">Day 8 · 2 May</span>Noosa Everglades kayak</h3>
+      <div class="photos"><img src="../img/sunshine-coast-kgari/noosa-everglades-kayak.jpg" alt="The bow of a yellow kayak on a still, tree-lined river in the Noosa Everglades" width="1200" height="900" loading="lazy"><img src="../img/sunshine-coast-kgari/noosa-everglades-reeds.jpg" alt="Water lilies and tall reeds along the river in the Noosa Everglades" width="1200" height="900" loading="lazy"></div>
+      <p>Kanu Kapers picked me up from the hotel, and we saw some roos on the way. It was a rainy day, which was fine. The forecast was for much stronger wind, so they moved part of the tour to a sheltered area. That meant a longer drive at the start, but it avoided an open lake in strong wind that some of the group couldn't have handled. A lovely day paddling along the river. We didn't see many animals, but it was a nice chilled day. Steak back at the same restaurant as the day before, then a lovely night walk along the beach. I missed the bus, so I waited in the pub for the next one.</p>
+      <p>That night I stayed an extra night at Noosa Lakes Resort, booked separately from my first 3 nights.</p>
+    </div>
+
+    <div class="day" id="day-7">
+      <h3><span class="date">Day 9 · 3 May</span>On to Brisbane</h3>
+      <p>I took the Premier coach from Noosa Junction to <a href="../brisbane/">Brisbane</a> for my flight north the next day. That day is on the Brisbane page.</p>
+    </div>
+
+    <section class="details-band" aria-labelledby="details-title">
+      <p class="details-kicker">More detail</p>
+      <h2 id="details-title" class="details-title">The details</h2>
+      <p class="details-sub">Getting there, what it really cost, the weather, my verdicts and where I stayed.</p>
     <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers the Sunshine Coast and Noosa only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
-
-    <h2>Days to allow</h2>
+    <h2 id="days-to-allow">Days to allow</h2>
     <p><strong>I spent 10 days here, from 24 April to 3 May.</strong> That covered all the main places. But I could happily have stayed a month and had a really nice holiday.</p>
     <p>My 10 days went like this: 2 days and a bit on the Sunshine Coast, then 1 night in Noosa, a 3-day tour on <a href="../kgari/">K'gari</a>, back to Noosa until 3 May, and 1 night in <a href="../brisbane/">Brisbane</a> before an early-afternoon flight north on 4 May.</p>
     <p>Without the first days on the Sunshine Coast, the core of it is about 8 days: Noosa, the K'gari tour and a Brisbane night.</p>
     <p>My days in Noosa didn't follow the plan. The kayak tour moved from 30 April to 2 May, the coastal walk moved forward to 30 April, and I stayed in Noosa a night longer, going to Brisbane on 3 May instead of 2 May.</p>
-
-    <h2>Getting there and away</h2>
+    <h2 id="getting-there-and-away">Getting there and away</h2>
     <p>I didn't hire a car. A friend drove me from the Sunshine Coast to Noosa, and I used local buses round Noosa. For the long legs I used two coach companies: Greyhound Australia and Premier Motor Service. They were simple and cheap.</p>
     <ul>
       <li><strong>In, 23 April:</strong> Greyhound GX401, Brisbane to Maroochydore, 08:30 to 10:10, <strong>A$51</strong>, booked on the operator's own website. I came from <a href="../brisbane/">Brisbane</a>.</li>
@@ -76,8 +172,7 @@
     </ul>
     <p>Bags: Premier allows one 20 kg bag and charges A$10 for a second. Greyhound allows two.</p>
     <p><strong>If you don't have a friend with a car:</strong> Translink bus 620 runs Maroochydore → Noosa Heads via Peregian Beach, 7 days a week, and takes roughly an hour. Check the fare on Translink's journey planner. <span class="todo">Rich to update: the Translink 620 fare.</span></p>
-
-    <h2>What it really cost</h2>
+    <h2 id="what-it-really-cost">What it really cost</h2>
     <p>I travelled on my own here, so every cost is one person's and nothing was shared. The bookings below were paid in <strong>Australian dollars</strong>, so I've shown what I paid in AUD. The K'gari tour is on its own <a href="../kgari/">page</a> and the Brisbane night and coaches are on the <a href="../brisbane/">Brisbane</a> page.</p>
     <div class="table-scroll">
       <table>
@@ -101,61 +196,13 @@
       <li><strong>Sunshine Coast nights:</strong> a mid-range room costs about what I paid for my one night at Oaks Sunshine Coast Seaforth Resort (A$192.60).</li>
       <li><strong>Sunshine Coast to Noosa:</strong> take the Translink 620 bus (see above). <span class="todo">Rich to update: the fare.</span></li>
     </ul>
-
-    <h2>Day by day</h2>
-
-    <div class="day">
-      <h3><span class="date">Day 1 · 23 April</span>Coach to the Sunshine Coast</h3>
-      <div class="photos single"><img src="../img/gold-coast-byron/sunshine-coast-rocks.jpg" alt="Flat rocks and sand along the Sunshine Coast shoreline under a big sky" width="1200" height="900" loading="lazy"></div>
-      <p>I got to the Sunshine Coast by coach from Brisbane and spent that night at Oaks Sunshine Coast Seaforth Resort (A$192.60, booked on Booking.com). It was fine.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Days 2–4 · 24–26 April</span>Sunshine Coast, with a friend</h3>
-      <div class="photos"><img src="../img/sunshine-coast-kgari/sunshine-coast-beach.jpg" alt="A wide sandy beach on the Sunshine Coast under a blue sky" width="1200" height="900" loading="lazy"><img src="../img/sunshine-coast-kgari/sunshine-coast-hill-view.jpg" alt="The Sunshine Coast shoreline seen from a bushy hilltop under big clouds" width="1200" height="900" loading="lazy"></div>
-      <p>After the best breakfast I'd had all trip, I spent a couple of hours wandering up the beach. Then my friend picked me up for coffee, a wander, lunch and a swim in the sea, and a really nice burger at Grill'd in the evening.</p>
-      <p>The weekend was rainy, and mostly catch-up time with some shopping. When the weather broke I managed a couple of walks up some pretty hills. On 26 April my friend drove me to Noosa, I packed for the tour and found a steak dinner. Night at Villa Noosa Hotel.</p>
-    </div>
-
-    <p><em>27 to 29 April: the 3-day K'gari tour. See the <a href="../kgari/">K'gari</a> page.</em></p>
-
-    <div class="day">
-      <h3><span class="date">Day 5 · 29 April, evening</span>Back in Noosa</h3>
-      <p>Back from K'gari, I spent the night at Noosa Lakes Resort, which I really liked.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 6 · 30 April</span>Noosa coastal walk</h3>
-      <div class="photos"><img src="../img/sunshine-coast-kgari/noosa-national-park-bay.jpg" alt="A rocky bay and headland on the Noosa coastal walk" width="1200" height="900" loading="lazy"><img src="../img/sunshine-coast-kgari/noosa-coastal-rocks.jpg" alt="Waves breaking on dark rocks below the Noosa coastal path" width="900" height="1200" loading="lazy"></div>
-      <p>I was shattered, so I had a semi-chilled day. I caught the bus into Noosa Heads and did a lovely hike along the coast and through rainforest. A marginal lunch at the RSL and a wander round Noosa. Then a 40-minute bus to pickleball (good games), and I blagged a lift back.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 7 · 1 May</span>Stand-up paddle surfing</h3>
-      <div class="photos single"><img src="../img/sunshine-coast-kgari/noosa-main-beach-overcast.jpg" alt="A sandy beach in Noosa under heavy cloud, with surfers in the water" width="1200" height="900" loading="lazy"></div>
-      <p><strong>Great day.</strong> I hired a stand-up paddleboard straight off the beach from a woman running a hire stand on the sand. She was very friendly and helpful. I took the board out into the surf. It worked a treat and I caught loads of waves. It was overcast, so I didn't burn. Lunch at the local surf club was the best food I'd had yet: spaghetti with grilled chicken. In the afternoon I wandered to the shops to replace my GoPro, and went for a DJI instead.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 8 · 2 May</span>Noosa Everglades kayak</h3>
-      <div class="photos"><img src="../img/sunshine-coast-kgari/noosa-everglades-kayak.jpg" alt="The bow of a yellow kayak on a still, tree-lined river in the Noosa Everglades" width="1200" height="900" loading="lazy"><img src="../img/sunshine-coast-kgari/noosa-everglades-reeds.jpg" alt="Water lilies and tall reeds along the river in the Noosa Everglades" width="1200" height="900" loading="lazy"></div>
-      <p>Kanu Kapers picked me up from the hotel, and we saw some roos on the way. It was a rainy day, which was fine. The forecast was for much stronger wind, so they moved part of the tour to a sheltered area. That meant a longer drive at the start, but it avoided an open lake in strong wind that some of the group couldn't have handled. A lovely day paddling along the river. We didn't see many animals, but it was a nice chilled day. Steak back at the same restaurant as the day before, then a lovely night walk along the beach. I missed the bus, so I waited in the pub for the next one.</p>
-      <p>That night I stayed an extra night at Noosa Lakes Resort, booked separately from my first 3 nights.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 9 · 3 May</span>On to Brisbane</h3>
-      <p>I took the Premier coach from Noosa Junction to <a href="../brisbane/">Brisbane</a> for my flight north the next day. That day is on the Brisbane page.</p>
-    </div>
-
-    <h2>Weather plan B</h2>
+    <h2 id="weather-plan-b">Weather plan B</h2>
     <ul>
       <li><strong>Rain on the Sunshine Coast:</strong> the weekend of 25–26 April was wet. I used the breaks in the weather for short walks up the hills.</li>
       <li><strong>Wind on the Everglades kayak:</strong> the forecast was much windier, so Kanu Kapers moved part of the tour to a sheltered area. You get a longer drive at the start, but you avoid an open lake in strong wind. The trip still runs.</li>
       <li><strong>Overcast in Noosa:</strong> a cloudy day turned out to be good for stand-up paddle surfing, as I didn't get burnt.</li>
     </ul>
-
-    <h2>Do this / skip this</h2>
+    <h2 id="do-this-skip-this">Do this / skip this</h2>
     <div class="verdict-lists">
       <section class="do">
         <h3>Do this</h3>
@@ -180,8 +227,8 @@
         </ul>
       </section>
     </div>
-
-    <h2>Where I stayed</h2>
+    <h2 id="where-i-stayed">Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>Prices are what I paid for the room. I was on my own, so a couple sharing would pay less each. I booked almost all of these on Booking.com.</p>
     <div class="table-scroll">
       <table>
@@ -195,18 +242,25 @@
         </tbody>
       </table>
     </div>
+    </section>
+
+    <div id="builder-slot"></div>
 
     <p class="trip-nav">← <a href="../brisbane/">Previous trip along the coast</a> · <a href="../kgari/">Next trip</a> →</p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js?v=20261215d"></script>
+  <script src="/site.js?v=20261215d"></script>
+  <script src="/area-page.js?v=20261215d"></script>
 </body>
 </html>

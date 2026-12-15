@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Preview: Blue Mountains topographic styles | Proven Routes</title>
+  <link rel="stylesheet" href="../preview.css">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    .opt { margin: 0 0 48px; }
+    .opt h2 { font-size: 24px; }
+    .opt .why { color: var(--muted); margin: 0 0 12px; max-width: 720px; }
+    .map { height: 560px; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.1); background: #e9e5dc; }
+    @media (max-width: 600px) { .map { height: 440px; } }
+    .soft-tiles { filter: saturate(.35) sepia(.25) brightness(1.04) contrast(.92); }
+    .hill-tiles { mix-blend-mode: multiply; }
+    .pin { background: none; border: 0; }
+    .pin b { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
+             background: #2f4a3a; color: #fff; font: 700 15px/1 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+             border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.35); }
+    .leaflet-tooltip.pin-label { background: rgba(255,255,255,.94); border: 0; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+             font: 600 13px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2b2a27; padding: 3px 8px; }
+    .leaflet-tooltip.pin-label::before { display: none; }
+    .leaflet-popup-content { font: 14px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 12px 14px; }
+    .leaflet-popup-content b { font-family: Georgia, serif; color: #2f4a3a; font-size: 16px; }
+    .map-title { background: rgba(255,255,255,.94); padding: 8px 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+             font: 14px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #625e56; }
+    .map-title strong { display: block; font: 700 18px Georgia, serif; color: #2f4a3a; }
+      .grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    
+    .grid .map { height: 540px; }
+    .opt h2 { font-size: 21px; }
+    .t-soft { filter: saturate(.55) contrast(.85) brightness(1.06); }
+    .t-warm { filter: sepia(.45) saturate(.6) brightness(1.03) contrast(.95); }
+    .t-strong { filter: contrast(1.3) saturate(1.25); }
+    .t-muted { filter: grayscale(.6) contrast(1.05) brightness(1.02); }
+    .t-hills { mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+  <div class="preview-banner">Six versions of the topographic map. Pick one to be the default on every area page. <a href="../blue-mountains-maps/">Back to the other map styles</a>.</div>
+  <header class="site-header"><div class="wrap"><a class="site-name" href="/">Proven Routes</a>
+    <nav class="site-nav"><a href="/#trips">Trips</a><a href="/plan-your-route/">Plan your route</a><a href="/#about">About</a></nav></div></header>
+  <main class="wrap" style="margin-top:28px; max-width:1100px">
+    <div class="grid">
+      <section class="opt"><h2>1. Original</h2><p class="why">Esri's topographic map exactly as it comes.</p><div class="map" id="map-1" data-kind="topo" data-class=""></div></section>
+      <section class="opt"><h2>2. Softer</h2><p class="why">Same map, a little paler and less saturated, so your numbered pins pop more.</p><div class="map" id="map-2" data-kind="topo" data-class="t-soft"></div></section>
+      <section class="opt"><h2>3. Warm, site colours</h2><p class="why">Toned towards the site's cream and green.</p><div class="map" id="map-3" data-kind="topo" data-class="t-warm"></div></section>
+      <section class="opt"><h2>4. Stronger contrast</h2><p class="why">Darker roads and labels, richer greens. Easiest to read on a phone in sunshine.</p><div class="map" id="map-4" data-kind="topo" data-class="t-strong"></div></section>
+      <section class="opt"><h2>5. Muted grey-green</h2><p class="why">Mostly grey, so the map steps right back and only your places stand out.</p><div class="map" id="map-5" data-kind="topo" data-class="t-muted"></div></section>
+      <section class="opt"><h2>6. Topographic + hill shading</h2><p class="why">The original with soft hill shading on top, so the cliffs and valleys show more.</p><div class="map" id="map-6" data-kind="topohills" data-class=""></div></section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p>Map tiles © Esri, HERE, Garmin, USGS, NGA and others. Place positions are approximate.</p></div></footer>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script>
+  var PLACES = [
+    [1, "Three Sisters, Echo Point", -33.7323, 150.3121, "25 Mar and 28 May. Go early, before breakfast.", "right"],
+    [2, "Scenic World", -33.7284, 150.3017, "27 May. Walk in via the Giant Stairway. Wait for the front seat.", "left"],
+    [3, "Govetts Leap", -33.6285, 150.3110, "25 Mar. A walk down and a rock pool.", "right"],
+    [4, "Anvil Rock", -33.6103, 150.3240, "25 Mar. Stunning.", "right"],
+    [5, "Wentworth Falls", -33.7262, 150.3747, "26 Mar. Walk to the bottom: epic.", "right"],
+    [6, "Olympian Rock", -33.7266, 150.3425, "26 Mar and 28 May. A lookout.", "top"]
+  ];
+  var TOPO = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}';
+  var HILLS = 'https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}';
+  var ATTR = 'Tiles &copy; Esri, HERE, Garmin, USGS, NGA and others';
+  document.querySelectorAll('.map').forEach(function (el) {
+    var map = L.map(el.id, { scrollWheelZoom: false });
+    L.tileLayer(TOPO, { maxZoom: 19, attribution: ATTR, className: el.dataset.class || '' }).addTo(map);
+    if (el.dataset.kind === 'topohills') L.tileLayer(HILLS, { maxZoom: 19, maxNativeZoom: 16, opacity: .4, className: 't-hills', attribution: 'Hill shading &copy; Esri' }).addTo(map);
+    var pts = [];
+    PLACES.forEach(function (p) {
+      var icon = L.divIcon({ className: 'pin', html: '<b>' + p[0] + '</b>', iconSize: [30, 30], iconAnchor: [15, 15] });
+      var m = L.marker([p[2], p[3]], { icon: icon, title: p[1] }).addTo(map);
+      var off = p[5] === 'top' ? [0, -14] : [p[5] === 'left' ? -14 : 14, 0];
+      m.bindTooltip(p[1], { permanent: true, direction: p[5], offset: off, className: 'pin-label' });
+      m.bindPopup('<b>' + p[0] + '. ' + p[1] + '</b><br>' + p[4] + '<br><a href="../blue-mountains/#place-' + p[0] + '">Read more</a>');
+      pts.push([p[2], p[3]]);
+    });
+    map.fitBounds(pts, { padding: [40, 40] });
+  });
+  </script>
+</body>
+</html>

@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Blue Mountains: waterfalls, lookouts and the Three Sisters | Proven Routes</title>
   <meta name="description" content="The Blue Mountains as a trip on its own, from two visits on an 11-week east coast trip: the Three Sisters, Govetts Leap, Anvil Rock and Wentworth Falls, with real costs, weather plan B, and what to do.">
-  <link rel="stylesheet" href="../style.css?v=20261215d">
+  <link rel="stylesheet" href="../style.css?v=20261215e">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/blue-mountains.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,63 +39,95 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/sydney-blue-mountains/cover-three-sisters.jpg')">
+  <main>
+
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">Trips</a> › New South Wales · <a href="../sydney/">← Sydney</a> · <a href="../tasmania/">Tasmania →</a></p>
+        <h1>The Blue Mountains: walks, waterfalls and the Three Sisters</h1>
+        <p class="verdict"><strong>Verdict:</strong> Don't miss the Blue Mountains. I've been several times and I'm still amazed by the beauty and scale every time. Everything I did there was worth it.</p>
+      </div>
+    </section>
+
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
     <div class="wrap">
-      <h1>The Blue Mountains: walks, waterfalls and the Three Sisters</h1>
-      <p class="lede">The Three Sisters from the lookout, early morning, Blue Mountains</p>
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="Three Sisters, Echo Point" data-lat="-33.7323" data-lng="150.3121" data-label="right" data-note="25 Mar and 28 May. Go early, before breakfast.">
+        <img src="../img/sydney-blue-mountains/cover-three-sisters-800.webp" alt="The Three Sisters from the lookout, early morning" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> The Three Sisters, Echo Point</h3>
+          <p class="when">25 March and 28 May · Katoomba</p>
+          <p>A short walk to the lookout early in the morning, then a coffee. Go before breakfast.</p>
+          <p class="tag-do">Do this</p>
+        </div>
+      </li>
+      <li class="place" id="place-2" data-n="2" data-name="Scenic World" data-lat="-33.7284" data-lng="150.3017" data-label="left" data-note="27 May. Walk in via the Giant Stairway, and wait for the front seat.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">2</span> Scenic World, via the Giant Stairway</h3>
+          <p class="when">27 May · Katoomba</p>
+          <p>I walked there from Echo Point via the Giant Stairway (998 steps) and the Federal Pass, then did everything at Scenic World. Really good, and worth the money. You can do a lot of the rides more than once.</p>
+          <p><strong>Tip:</strong> wait to go at the front of each ride.</p>
+          <p class="tag-do">Do this</p>
+        </div>
+      </li>
+      <li class="place" id="place-3" data-n="3" data-name="Govetts Leap" data-lat="-33.6285" data-lng="150.3110" data-label="right" data-note="25 Mar. A walk down and a rock pool.">
+        <img src="../img/sydney-blue-mountains/govetts-leap-falls.jpg" alt="A thin waterfall dropping down a sandstone cliff at Govetts Leap" loading="lazy">
+        <div>
+          <h3><span class="n">3</span> Govetts Leap</h3>
+          <p class="when">25 March · Blackheath</p>
+          <p>A walk down, playing in a rock pool and jumping on rocks.</p>
+          <p class="tag-do">Do this</p>
+        </div>
+      </li>
+      <li class="place" id="place-4" data-n="4" data-name="Anvil Rock" data-lat="-33.6103" data-lng="150.3240" data-label="right" data-note="25 Mar. Stunning.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">4</span> Anvil Rock</h3>
+          <p class="when">25 March · near Blackheath</p>
+          <p>Stunning. I went on here after food in town, the same day as Govetts Leap.</p>
+          <p class="tag-do">Do this</p>
+        </div>
+      </li>
+      <li class="place" id="place-5" data-n="5" data-name="Wentworth Falls" data-lat="-33.7262" data-lng="150.3747" data-label="right" data-note="26 Mar. The walk to the bottom is epic.">
+        <img src="../img/sydney-blue-mountains/wentworth-falls-cascade.jpg" alt="Water spilling over rock steps into a pool at Wentworth Falls" loading="lazy">
+        <div>
+          <h3><span class="n">5</span> Wentworth Falls, down to the bottom</h3>
+          <p class="when">26 March · Wentworth Falls</p>
+          <p>An epic walk down to the bottom of the falls, which was amazing, then back up.</p>
+          <p class="tag-do">Do this</p>
+        </div>
+      </li>
+      <li class="place" id="place-6" data-n="6" data-name="Olympian Rock" data-lat="-33.7266" data-lng="150.3425" data-label="top" data-note="26 Mar and 28 May. A lookout.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">6</span> Olympian Rock</h3>
+          <p class="when">26 March and 28 May · Leura</p>
+          <p>A lookout I went to on both visits.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Planning it</h2>
+    <div class="plan-grid">
+      <div class="plan-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span class="t-label">Time</span><strong>A week if you can</strong><p>Some people just do 1–2 days from Sydney, but I could happily stay a week.</p></div>
+      <div class="plan-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 000-8H10a4 4 0 010-8h6"/></svg><span class="t-label">Getting there</span><strong>Car or train from Sydney</strong><p>About 1.5–2 hours' drive. In May we got the train, which was cheap and easy.</p></div>
+      <a class="plan-tile" href="#where-i-stayed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></svg><span class="t-label">Where I stayed</span><strong>With family, 3 nights</strong><p>My plan had a night at the Fairmont Resort Leura, but we stayed with family.</p><span class="t-more">More →</span></a>
+      <div class="plan-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span class="t-label">When I went</span><strong>24–26 March and 27–28 May</strong><p>After a week in Sydney, then again in my final week.</p></div>
+      <a class="plan-tile" href="#what-it-really-cost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9c-.4-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.6M12 6v1.5M12 16.5V18"/></svg><span class="t-label">What it cost</span><strong>About £220–400 each</strong><p>Plan estimates, with free stays and a borrowed car. You'd pay more.</p><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#if-it-rains"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 01-.4-8A5.5 5.5 0 0117.3 8.6 3.7 3.7 0 0117 17z"/><path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/></svg><span class="t-label">If it rains</span><strong>Low cloud hides the views</strong><p>There's plenty to do, but I'd avoid a wet day here.</p><span class="t-more">More →</span></a>
     </div>
-  </section>
 
-  <main class="wrap">
-
-    <div class="verdict"><strong>Verdict:</strong> Don't miss the Blue Mountains. I've been several times and I'm still amazed by the beauty and scale every time. Everything I did there was worth it.</div>
-
-    <ul class="facts">
-      <li>5 days across two visits: 24–26 March, and 27–28 May</li>
-      <li>Borrowed family car in March, train in May</li>
-      <li>Stayed with family both times</li>
-      <li>Booked tours: Scenic World</li>
-    </ul>
-
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
-
-    <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers the Blue Mountains only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
-
-    <h2>Days to allow</h2>
-    <p>I had two visits here:</p>
-    <ul>
-      <li><strong>24–26 March (3 days),</strong> after a week in <a href="../sydney/">Sydney</a>.</li>
-      <li><strong>27–28 May (2 days),</strong> with one night in Leura, in the middle of my final week in Sydney.</li>
-    </ul>
-    <p><strong>What I'd tell you to allow:</strong> a week would suit most people. Some people just do 1–2 days from Sydney, but I could happily stay a week. On this trip I did new things both times, and some of them more than once because they were that good.</p>
-
-    <h2>Getting there and away</h2>
-    <p>I came from <a href="../sydney/">Sydney</a> both times. On 24 March I drove, and my plan put the drive at about 1.5–2 hours. I stopped at several spots on the way to look at the view and the kangaroos. On 26 March I drove back to Sydney. In May we got the train from Sydney instead, which was cheap and easy.</p>
-    <p>From Sydney I flew on to Melbourne and then Tasmania on 27 March, so the next trip is <a href="../tasmania/">Tasmania: the 12-day loop</a>.</p>
-
-    <h2>What it really cost</h2>
-    <p>Figures are <strong>per person</strong>. The day costs are <strong>estimates from my plan, in GBP</strong>, not what I paid, and I changed some plans on the day (for example, I didn't do the Grand Pacific Drive on 28 May). My costs were lower than a visitor's because I stayed with family and used a borrowed car.</p>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th></th><th>Per person</th></tr></thead>
-        <tbody>
-          <tr><td>Places to stay, March (2 nights, 24–25 March)</td><td>Free (family stay)</td></tr>
-          <tr><td>Places to stay, May (1 night, 27 May)</td><td>Free (family stay)</td></tr>
-          <tr><td>Day costs, 24–26 March (fuel, food, activities)</td><td>about £100–210, adding up my daily estimates from the plan</td></tr>
-          <tr><td>Day costs, 27–28 May</td><td>about £120–190, adding up my daily estimates from the plan</td></tr>
-          <tr class="total"><td>Total</td><td>about £220–400 (plan estimate)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Flights to and from the UK aren't included.</p>
-    <p>I paid the normal ticket price for Scenic World. <span class="todo">Rich to update: what the Scenic World tickets cost, and whether that's inside the 27 May estimate.</span></p>
-    <p><strong>Without family or free stays:</strong> my totals understate what you'd pay, because all 3 of my nights here were free and I borrowed a car in March.</p>
-    <ul>
-      <li><strong>Blue Mountains hotel:</strong> <span class="todo">Rich to update: what a visitor would pay for a hotel here for 2 nights.</span></li>
-      <li><strong>Car:</strong> I used a borrowed family car in March. In May we got the train from Sydney, which was cheap and easy.</li>
-    </ul>
-
-    <h2>Day by day</h2>
+    <h2 id="day-by-day">Day by day</h2>
+    <p class="section-note">Tap a day to open it and see all its photos.</p>
     <h3>March: with family</h3>
 
     <div class="day">
@@ -130,10 +163,34 @@
       <p>The plan: Leura Cascades and the Prince Henry Cliff Walk, leaving the Blue Mountains by noon for the Grand Pacific Drive (Bald Hill, Sea Cliff Bridge, Nan Tien Temple, Kiama Blowhole). I didn't do the Grand Pacific Drive. I extended the Blue Mountains part of the trip to see more there instead, and we went round several of the lookouts in the area with family, including Olympian Rock. I don't know what the others were called.</p>
     </div>
 
-    <h2>Weather plan B</h2>
-    <p>On a wet day you can still see the views, but low cloud massively restricts them. There is plenty to do, but the whole experience would be hugely diminished in the rain, and I would try to avoid it where possible.</p>
-
-    <h2>Do this / skip this</h2>
+    <section class="details-band" aria-labelledby="details-title">
+      <p class="details-kicker">More detail</p>
+      <h2 id="details-title" class="details-title">The details</h2>
+      <p class="details-sub">Getting there, what it really cost, the weather, my verdicts and where I stayed.</p>
+    <h2 id="what-it-really-cost">What it really cost</h2>
+    <p>Figures are <strong>per person</strong>. The day costs are <strong>estimates from my plan, in GBP</strong>, not what I paid, and I changed some plans on the day (for example, I didn't do the Grand Pacific Drive on 28 May). My costs were lower than a visitor's because I stayed with family and used a borrowed car.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>Per person</th></tr></thead>
+        <tbody>
+          <tr><td>Places to stay, March (2 nights, 24–25 March)</td><td>Free (family stay)</td></tr>
+          <tr><td>Places to stay, May (1 night, 27 May)</td><td>Free (family stay)</td></tr>
+          <tr><td>Day costs, 24–26 March (fuel, food, activities)</td><td>about £100–210, adding up my daily estimates from the plan</td></tr>
+          <tr><td>Day costs, 27–28 May</td><td>about £120–190, adding up my daily estimates from the plan</td></tr>
+          <tr class="total"><td>Total</td><td>about £220–400 (plan estimate)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Flights to and from the UK aren't included.</p>
+    <p>I paid the normal ticket price for Scenic World. <span class="todo">Rich to update: what the Scenic World tickets cost, and whether that's inside the 27 May estimate.</span></p>
+    <p><strong>Without family or free stays:</strong> my totals understate what you'd pay, because all 3 of my nights here were free and I borrowed a car in March.</p>
+    <ul>
+      <li><strong>Blue Mountains hotel:</strong> <span class="todo">Rich to update: what a visitor would pay for a hotel here for 2 nights.</span></li>
+      <li><strong>Car:</strong> I used a borrowed family car in March. In May we got the train from Sydney, which was cheap and easy.</li>
+    </ul>
+    <h2 id="if-it-rains">If it rains</h2>
+    <p class="callout warn">On a wet day you can still see the views, but low cloud massively restricts them. There is plenty to do, but the whole experience would be hugely diminished in the rain, and I would try to avoid it where possible.</p>
+    <h2 id="do-this-skip-this">Do this / skip this</h2>
     <div class="verdict-lists">
       <section class="do">
         <h3>Do this</h3>
@@ -152,8 +209,7 @@
         </ul>
       </section>
     </div>
-
-    <h2>Where I stayed</h2>
+    <h2 id="where-i-stayed">Where I stayed</h2>
     <p>I stayed free with family for all 3 of my nights here. My plan had a night at the Fairmont Resort Leura on 27 May, but we stayed with family instead.</p>
     <div class="table-scroll">
       <table>
@@ -164,18 +220,25 @@
         </tbody>
       </table>
     </div>
+    </section>
+
+    <div id="builder-slot"></div>
 
     <p class="trip-nav">← <a href="../sydney/">Previous trip: Sydney</a> · <a href="../tasmania/">Next trip: Tasmania: the 12-day loop</a> →</p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js?v=20261215d"></script>
+  <script src="/site.js?v=20261215d"></script>
+  <script src="/area-page.js?v=20261215d"></script>
 </body>
 </html>

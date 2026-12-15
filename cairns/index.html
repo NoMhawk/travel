@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cairns: Green Island, Kuranda, a reef dive and canyoning | Proven Routes</title>
   <meta name="description" content="Four days in Cairns, tested for real: Green Island, Kuranda, diving the reef on Silverswift and canyoning, with weather plan B and what to do differently.">
-  <link rel="stylesheet" href="../style.css?v=20261215d">
+  <link rel="stylesheet" href="../style.css?v=20261215e">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/cairns.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,37 +39,140 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/magnetic-island-cairns-port-douglas/cairns-esplanade-dusk.jpg')">
+
+  <main>
+
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../magnetic-island-mission-beach/">← Magnetic Island and Mission Beach</a> · <a href="../port-douglas-daintree/">Port Douglas and the Daintree →</a></p>
+        <h1>Cairns: Green Island, Kuranda, a reef dive and canyoning</h1>
+        <div class="verdict"><strong>Verdict:</strong> <span class="todo">Rich to update: one-line verdict for Cairns.</span></div>
+      </div>
+    </section>
+
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
     <div class="wrap">
-      <h1>Cairns: Green Island, Kuranda, a reef dive and canyoning</h1>
-      <p class="lede">Low tide on the Cairns Esplanade at dusk</p>
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="Cairns Esplanade" data-lat="-16.92" data-lng="145.778" data-label="left" data-note="16 to 20 May. My base, at the Abbott Boutique Hotel.">
+        <img src="../img/magnetic-island-cairns-port-douglas/cairns-esplanade-dusk.jpg" alt="Cairns Esplanade" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> Cairns Esplanade</h3>
+          <p class="when">16 to 20 May · <a href="#day-1">read the day</a></p>
+          <p>My base, at the Abbott Boutique Hotel.</p>
+        </div>
+      </li>
+      <li class="place" id="place-2" data-n="2" data-name="Fitzroy Island" data-lat="-16.933" data-lng="146.0" data-label="right" data-note="17 May. Murky water from an algae bloom on the day.">
+        <img src="../img/magnetic-island-cairns-port-douglas/fitzroy-island-beach.jpg" alt="Fitzroy Island" loading="lazy">
+        <div>
+          <h3><span class="n">2</span> Fitzroy Island</h3>
+          <p class="when">17 May · <a href="#day-2">read the day</a></p>
+          <p>Murky water from an algae bloom on the day.</p>
+        </div>
+      </li>
+      <li class="place" id="place-3" data-n="3" data-name="Green Island" data-lat="-16.759" data-lng="145.973" data-label="right" data-note="17 May. Clear water, the second stop that day.">
+        <img src="../img/magnetic-island-cairns-port-douglas/green-island-clear-water.jpg" alt="Green Island" loading="lazy">
+        <div>
+          <h3><span class="n">3</span> Green Island</h3>
+          <p class="when">17 May · <a href="#day-2">read the day</a></p>
+          <p>Clear water, the second stop that day.</p>
+        </div>
+      </li>
+      <li class="place" id="place-4" data-n="4" data-name="Kuranda" data-lat="-16.819" data-lng="145.638" data-label="left" data-note="18 May. The scenic railway up, then the Skyrail down.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">4</span> Kuranda</h3>
+          <p class="when">18 May · <a href="#day-3">read the day</a></p>
+          <p>The scenic railway up, then the Skyrail down.</p>
+        </div>
+      </li>
+      <li class="place" id="place-5" data-n="5" data-name="Hartley&#x27;s crocodile park" data-lat="-16.652" data-lng="145.556" data-label="left" data-note="18 May. The afternoon half of the Kuranda tour.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">5</span> Hartley&#x27;s crocodile park</h3>
+          <p class="when">18 May · <a href="#day-3">read the day</a></p>
+          <p>The afternoon half of the Kuranda tour.</p>
+        </div>
+      </li>
+      <li class="place" id="place-6" data-n="6" data-name="Outer reef dives" data-lat="-16.73" data-lng="146.25" data-label="left" data-note="19 May. 3 dives from Silverswift: a huge loggerhead turtle, sharks and rays.">
+        <img src="../img/magnetic-island-cairns-port-douglas/outer-reef-open-water.jpg" alt="Outer reef dives" loading="lazy">
+        <div>
+          <h3><span class="n">6</span> Outer reef dives</h3>
+          <p class="when">19 May · <a href="#day-4">read the day</a></p>
+          <p>3 dives from Silverswift: a huge loggerhead turtle, sharks and rays.</p>
+        </div>
+      </li>
+      <li class="place" id="place-7" data-n="7" data-name="Crystal Cascades canyoning" data-lat="-16.96" data-lng="145.68" data-label="left" data-note="20 May. Jumps, slides down waterfalls and a bit of abseiling. Great fun.">
+        <div class="photo-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l5-7 4 5 3-4 6 6H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo to come</span></div>
+        <div>
+          <h3><span class="n">7</span> Crystal Cascades canyoning</h3>
+          <p class="when">20 May · <a href="#day-5">read the day</a></p>
+          <p>Jumps, slides down waterfalls and a bit of abseiling. Great fun.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2 id="planning-it">Planning it</h2>
+    <div class="plan-grid">
+      <a class="plan-tile" href="#days-to-allow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span class="t-label">Time</span><strong>4 days (16 evening to 20 May)</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#getting-there-and-away"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 000-8H10a4 4 0 010-8h6"/></svg><span class="t-label">Getting around</span><strong>No car: ferries, tour pickups, Uber</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#where-i-stayed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span class="t-label">Who and where</span><strong>With my travel companion</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#day-by-day"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span class="t-label">Booked</span><strong>Booked tours: Green Island (Great Adventures), Kuranda (Down Under Tours), Silverswift reef dive, canyoning at Crystal Cascades</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#what-it-really-cost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9c-.4-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.6M12 6v1.5M12 16.5V18"/></svg><span class="t-label">What it cost</span><strong>Every price I paid, in the currency I paid it</strong><span class="t-more">More →</span></a>
+      <a class="plan-tile" href="#weather-plan-b"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 01-.4-8A5.5 5.5 0 0117.3 8.6 3.7 3.7 0 0117 17z"/><path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/></svg><span class="t-label">If the weather turns</span><strong>What I swapped in, and what still ran</strong><span class="t-more">More →</span></a>
     </div>
-  </section>
 
-  <main class="wrap">
+    <h2 id="day-by-day">Day by day</h2>
+    <p class="section-note">Tap a day to open it and see all its photos.</p>
 
-    <div class="verdict"><strong>Verdict:</strong> <span class="todo">Rich to update: one-line verdict for Cairns.</span></div>
+    <div class="day" id="day-1">
+      <h3><span class="date">Day 1 · 16 May</span>Arriving in Cairns</h3>
+      <p>After the Tully River rafting I managed to get us a lift to Cairns via the pub, which turned out perfectly. The Abbott Boutique Hotel was really nice when we finally got there at 9:30pm.</p>
+    </div>
 
-    <ul class="facts">
-      <li>4 days (16 evening to 20 May)</li>
-      <li>No car: ferries, tour pickups, Uber</li>
-      <li>With my travel companion</li>
-      <li>Booked tours: Green Island (Great Adventures), Kuranda (Down Under Tours), Silverswift reef dive, canyoning at Crystal Cascades</li>
-    </ul>
+    <div class="day" id="day-2">
+      <h3><span class="date">Day 2 · 17 May</span>Fitzroy Island and Green Island</h3>
+      <div class="photos"><img src="../img/magnetic-island-cairns-port-douglas/fitzroy-island-beach.jpg" alt="A rocky beach on Fitzroy Island under grey skies" width="900" height="1200" loading="lazy"><img src="../img/magnetic-island-cairns-port-douglas/green-island-clear-water.jpg" alt="Clear turquoise water over coral, with Green Island behind" width="900" height="1200" loading="lazy"></div>
+      <p>We walked to the harbour in the rain for the ferry to Fitzroy Island with <a href="https://www.greatadventures.com.au/">Great Adventures</a>. After an hour's crossing in the rain, the water was murky with an algae bloom. We walked to the best beach for turtles, but you couldn't see past your hand at arm's length. A second beach was the same.</p>
+      <p>The second ferry took us to Green Island. By then the tide was going out, the sun came out and the water cleared. Green Island was far more scenic, with sandy beaches all the way round. A lifeguard pointed out two spots far out near a buoy, nowhere near anyone else. We found a turtle near some coral quite quickly, and I saw a black-tip reef shark about 10 feet away and a couple of rays. Mission accomplished. We walked right round the island, had another swim and took the ferry back. Vietnamese food for dinner.</p>
+      <p class="tip"><strong>Tip:</strong> ask the lifeguard on Green Island where the turtles are.</p>
+    </div>
 
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
+    <div class="day" id="day-3">
+      <h3><span class="date">Day 3 · 18 May</span>Kuranda, Skyrail and crocodiles</h3>
+      <p>A split tour with Down Under Tours. It started with the scenic railway up the old mine line, which ran late but was very chilled. We had to power round Kuranda village to make the Skyrail back down the mountain, then a coach to the afternoon crocodile park (Hartley's, in the plan). I expected that part to be poor, but it was really good. We slipped off during a croc attack show, had most of the park to ourselves and got to hand-feed kangaroos and wallabies.</p>
+    </div>
 
+    <div class="day" id="day-4">
+      <h3><span class="date">Day 4 · 19 May</span>Diving the reef on Silverswift</h3>
+      <div class="photos"><img src="../img/magnetic-island-cairns-port-douglas/outer-reef-open-water.jpg" alt="Calm blue water over the Great Barrier Reef, seen from the dive boat" width="900" height="1200" loading="lazy"><img src="../img/magnetic-island-cairns-port-douglas/cairns-esplanade-dusk.jpg" alt="Low tide on the Cairns Esplanade at dusk" width="1200" height="900" loading="lazy"></div>
+      <p>We took the Silverswift catamaran out to the Great Barrier Reef. I did 3 dives of about 40 minutes each and saw all sorts, including a huge loggerhead turtle, some sharks and rays. My travel companion did 2 introductory dives, and we both got some snorkelling in too. We couldn't decide between burgers and tacos, so we had both.</p>
+    </div>
+
+    <div class="day" id="day-5">
+      <h3><span class="date">Day 5 · 20 May</span>Canyoning, then the way to Port Douglas</h3>
+      <p>A lovely breakfast, packed up, then a canyoning day at Crystal Cascades: lots of jumps into the water, climbing over rocks, sliding down waterfalls and a bit of abseiling. Great fun. Then a 1.5-hour Uber to Port Douglas. (The plan had a bus, and the Wildlife Habitat that afternoon. I moved the Habitat to the next day.)</p>
+    </div>
+
+    <section class="details-band" aria-labelledby="details-title">
+      <p class="details-kicker">More detail</p>
+      <h2 id="details-title" class="details-title">The details</h2>
+      <p class="details-sub">Getting there, what it really cost, the weather, my verdicts and where I stayed.</p>
     <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers Cairns only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
-
-    <h2>Days to allow</h2>
+    <h2 id="days-to-allow">Days to allow</h2>
     <p><strong>I took 4 days</strong>, arriving late on the evening of 16 May and leaving after the canyoning on 20 May. That's 4 nights at the Abbott Boutique Hotel, with something booked on almost every day: Green Island, Kuranda, a day diving the reef and a day of canyoning.</p>
-
-    <h2>Getting there and away</h2>
+    <h2 id="getting-there-and-away">Getting there and away</h2>
     <p>I came from <a href="../magnetic-island-mission-beach/">Magnetic Island and Mission Beach</a>. After the Tully River rafting I got a lift to Cairns, and we reached the hotel at 9:30pm.</p>
     <p>I left on 20 May after canyoning, by a 1.5-hour Uber to Port Douglas. The plan had a bus. I'm going on to <a href="../port-douglas-daintree/">Port Douglas and the Daintree</a>.</p>
     <p class="todo">Rich to update: what did the Uber to Port Douglas cost, and would you take the bus instead?</p>
-
-    <h2>What it really cost</h2>
+    <h2 id="what-it-really-cost">What it really cost</h2>
     <p>I did this trip with my travel companion, so the room was shared between two. Prices below are per person where I know them. I haven't converted any currencies.</p>
     <div class="table-scroll">
       <table>
@@ -86,45 +190,12 @@
     </div>
     <p class="todo">Rich to update: what you paid for each line above, and whether the prices were for one person or for the two of you.</p>
     <p><strong>Without family or free stays:</strong> there were no family or free stays on this trip. I paid for every night, so your costs should be close to mine. The room was shared between two of us, so if you travel alone you'd pay the whole room price. Tours are priced per person, so they don't change much either way.</p>
-
-    <h2>Day by day</h2>
-
-    <div class="day">
-      <h3><span class="date">Day 1 · 16 May</span>Arriving in Cairns</h3>
-      <p>After the Tully River rafting I managed to get us a lift to Cairns via the pub, which turned out perfectly. The Abbott Boutique Hotel was really nice when we finally got there at 9:30pm.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 2 · 17 May</span>Fitzroy Island and Green Island</h3>
-      <div class="photos"><img src="../img/magnetic-island-cairns-port-douglas/fitzroy-island-beach.jpg" alt="A rocky beach on Fitzroy Island under grey skies" width="900" height="1200" loading="lazy"><img src="../img/magnetic-island-cairns-port-douglas/green-island-clear-water.jpg" alt="Clear turquoise water over coral, with Green Island behind" width="900" height="1200" loading="lazy"></div>
-      <p>We walked to the harbour in the rain for the ferry to Fitzroy Island with <a href="https://www.greatadventures.com.au/">Great Adventures</a>. After an hour's crossing in the rain, the water was murky with an algae bloom. We walked to the best beach for turtles, but you couldn't see past your hand at arm's length. A second beach was the same.</p>
-      <p>The second ferry took us to Green Island. By then the tide was going out, the sun came out and the water cleared. Green Island was far more scenic, with sandy beaches all the way round. A lifeguard pointed out two spots far out near a buoy, nowhere near anyone else. We found a turtle near some coral quite quickly, and I saw a black-tip reef shark about 10 feet away and a couple of rays. Mission accomplished. We walked right round the island, had another swim and took the ferry back. Vietnamese food for dinner.</p>
-      <p class="tip"><strong>Tip:</strong> ask the lifeguard on Green Island where the turtles are.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 3 · 18 May</span>Kuranda, Skyrail and crocodiles</h3>
-      <p>A split tour with Down Under Tours. It started with the scenic railway up the old mine line, which ran late but was very chilled. We had to power round Kuranda village to make the Skyrail back down the mountain, then a coach to the afternoon crocodile park (Hartley's, in the plan). I expected that part to be poor, but it was really good. We slipped off during a croc attack show, had most of the park to ourselves and got to hand-feed kangaroos and wallabies.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 4 · 19 May</span>Diving the reef on Silverswift</h3>
-      <div class="photos"><img src="../img/magnetic-island-cairns-port-douglas/outer-reef-open-water.jpg" alt="Calm blue water over the Great Barrier Reef, seen from the dive boat" width="900" height="1200" loading="lazy"><img src="../img/magnetic-island-cairns-port-douglas/cairns-esplanade-dusk.jpg" alt="Low tide on the Cairns Esplanade at dusk" width="1200" height="900" loading="lazy"></div>
-      <p>We took the Silverswift catamaran out to the Great Barrier Reef. I did 3 dives of about 40 minutes each and saw all sorts, including a huge loggerhead turtle, some sharks and rays. My travel companion did 2 introductory dives, and we both got some snorkelling in too. We couldn't decide between burgers and tacos, so we had both.</p>
-    </div>
-
-    <div class="day">
-      <h3><span class="date">Day 5 · 20 May</span>Canyoning, then the way to Port Douglas</h3>
-      <p>A lovely breakfast, packed up, then a canyoning day at Crystal Cascades: lots of jumps into the water, climbing over rocks, sliding down waterfalls and a bit of abseiling. Great fun. Then a 1.5-hour Uber to Port Douglas. (The plan had a bus, and the Wildlife Habitat that afternoon. I moved the Habitat to the next day.)</p>
-    </div>
-
-    <h2>Weather plan B</h2>
+    <h2 id="weather-plan-b">Weather plan B</h2>
     <ul>
       <li><strong>Fitzroy Island (17 May):</strong> rain and an algae bloom made the water too murky to see anything. We moved on to Green Island, where the sun came out and the water cleared.</li>
       <li><span class="todo">Rich to update: what would you swap in if the reef or diving day is called off?</span></li>
     </ul>
-
-    <h2>Do this / skip this</h2>
+    <h2 id="do-this-skip-this">Do this / skip this</h2>
     <div class="verdict-lists">
       <section class="do">
         <h3>Do this</h3>
@@ -148,8 +219,8 @@
         </ul>
       </section>
     </div>
-
-    <h2>Where I stayed</h2>
+    <h2 id="where-i-stayed">Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>Prices are what I paid for the room, shared between two of us, so the per-person cost is half. I booked this on Booking.com.</p>
     <div class="table-scroll">
       <table>
@@ -161,18 +232,25 @@
     </div>
     <p class="todo">Rich to update: the real price for the Abbott.</p>
     <p class="todo">Rich to update: Kuranda (Down Under Tours) and canyoning: were these booked via Viator or direct? Their links will be added once that's confirmed.</p>
+    </section>
+
+    <div id="builder-slot"></div>
 
     <p class="trip-nav">← <a href="../magnetic-island-mission-beach/">Previous trip along the coast: Magnetic Island and Mission Beach</a> · <a href="../port-douglas-daintree/">Next trip: Port Douglas and the Daintree</a> →</p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js?v=20261215d"></script>
+  <script src="/site.js?v=20261215d"></script>
+  <script src="/area-page.js?v=20261215d"></script>
 </body>
 </html>
