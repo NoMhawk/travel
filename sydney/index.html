@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sydney: beaches, the Bondi to Coogee walk and a BridgeClimb | Proven Routes</title>
   <meta name="description" content="Sydney as a trip on its own, from two visits on an 11-week east coast trip: the Northern Beaches, Bondi to Coogee, Watsons Bay and the BridgeClimb, with real costs, weather plan B, and what to do or do differently.">
-  <link rel="stylesheet" href="../style.css?v=20261215b">
+  <link rel="stylesheet" href="../style.css?v=20261215c">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/sydney.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,25 +39,90 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/sydney-blue-mountains/opera-house-from-the-water.jpg')">
-    <div class="wrap">
-      <h1>Sydney: beaches, coastal walks and a BridgeClimb</h1>
-      <p class="lede">The Sydney Opera House from the water, Sydney Harbour</p>
-    </div>
-  </section>
 
-  <main class="wrap">
+  <main>
 
-    <div class="verdict"><strong>Verdict:</strong> Sydney is good for the beaches, the Bondi to Coogee walk and the BridgeClimb, but I'm not a city person. It's almost a different holiday from <a href="../blue-mountains/">the Blue Mountains</a>, and I wouldn't miss those.</div>
-
-    <ul class="facts">
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../blue-mountains/">The Blue Mountains →</a></p>
+        <h1>Sydney: beaches, coastal walks and a BridgeClimb</h1>
+        <div class="verdict"><strong>Verdict:</strong> Sydney is good for the beaches, the Bondi to Coogee walk and the BridgeClimb, but I'm not a city person. It's almost a different holiday from <a href="../blue-mountains/">the Blue Mountains</a>, and I wouldn't miss those.</div>
+        <ul class="chips">
       <li>12 days across two visits: 17–23 March, and 26 May–1 June</li>
       <li>Borrowed family car, plus buses, trains and Uber, and 1 day's car hire</li>
       <li>With family, plus a shared hotel night</li>
       <li>1 booked tour: the BridgeClimb</li>
     </ul>
+      </div>
+    </section>
 
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="Bondi to Coogee walk" data-lat="-33.8915" data-lng="151.2767" data-label="right" data-note="26 May. 12 km for me in the rain. Very pretty, especially the cemetery by the sea.">
+        <img src="../img/sydney-blue-mountains/bondi-ocean-pool.jpg" alt="Bondi to Coogee walk" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> Bondi to Coogee walk</h3>
+          <p class="when">26 May · <a href="#day-8">read the day</a></p>
+          <p>12 km for me in the rain. Very pretty, especially the cemetery by the sea.</p>
+        </div>
+      </li>
+      <li class="place" id="place-2" data-n="2" data-name="Watsons Bay and The Gap" data-lat="-33.8443" data-lng="151.2853" data-label="right" data-note="30 May. A clear blue day walking the cliffs, with views back to the city.">
+        <img src="../img/sydney-blue-mountains/the-gap-cliffs.jpg" alt="Watsons Bay and The Gap" loading="lazy">
+        <div>
+          <h3><span class="n">2</span> Watsons Bay and The Gap</h3>
+          <p class="when">30 May · <a href="#day-10">read the day</a></p>
+          <p>A clear blue day walking the cliffs, with views back to the city.</p>
+        </div>
+      </li>
+      <li class="place" id="place-3" data-n="3" data-name="Harbour Bridge, BridgeClimb and Luna Park" data-lat="-33.8523" data-lng="151.2108" data-label="left" data-note="31 May and 1 June. The BridgeClimb during Vivid was very good. Walk over the bridge to Luna Park for the views.">
+        <img src="../img/sydney-blue-mountains/harbour-bridge-from-below.jpg" alt="Harbour Bridge, BridgeClimb and Luna Park" loading="lazy">
+        <div>
+          <h3><span class="n">3</span> Harbour Bridge, BridgeClimb and Luna Park</h3>
+          <p class="when">31 May and 1 June · <a href="#day-11">read the day</a></p>
+          <p>The BridgeClimb during Vivid was very good. Walk over the bridge to Luna Park for the views.</p>
+        </div>
+      </li>
+      <li class="place" id="place-4" data-n="4" data-name="Manly" data-lat="-33.7969" data-lng="151.2878" data-label="right" data-note="18 and 21 March, 29 May. Beach walks, and a night out with family.">
+        <img src="../img/sydney-blue-mountains/northern-beaches-rock-pool.jpg" alt="Manly" loading="lazy">
+        <div>
+          <h3><span class="n">4</span> Manly</h3>
+          <p class="when">18 and 21 March, 29 May · <a href="#day-2">read the day</a></p>
+          <p>Beach walks, and a night out with family.</p>
+        </div>
+      </li>
+      <li class="place no-photo" id="place-5" data-n="5" data-name="Curl Curl" data-lat="-33.7712" data-lng="151.295" data-label="right" data-note="18 March and 29 May. Waves crashing against the rocks.">
+        <div>
+          <h3><span class="n">5</span> Curl Curl</h3>
+          <p class="when">18 March and 29 May · <a href="#day-2">read the day</a></p>
+          <p>Waves crashing against the rocks.</p>
+        </div>
+      </li>
+      <li class="place no-photo" id="place-6" data-n="6" data-name="Palm Beach" data-lat="-33.596" data-lng="151.324" data-label="right" data-note="20 March. A beach walk and lobster rolls. Dogs aren&#x27;t allowed up to the lighthouse.">
+        <div>
+          <h3><span class="n">6</span> Palm Beach</h3>
+          <p class="when">20 March · <a href="#day-4">read the day</a></p>
+          <p>A beach walk and lobster rolls. Dogs aren&#x27;t allowed up to the lighthouse.</p>
+        </div>
+      </li>
+      <li class="place" id="place-7" data-n="7" data-name="St Ives bush walk" data-lat="-33.73" data-lng="151.17" data-label="left" data-note="23 March. 4 hours following the river down to the old pipeline. I saw two people.">
+        <img src="../img/sydney-blue-mountains/bush-walk-river-cascade.jpg" alt="St Ives bush walk" loading="lazy">
+        <div>
+          <h3><span class="n">7</span> St Ives bush walk</h3>
+          <p class="when">23 March · <a href="#day-7">read the day</a></p>
+          <p>4 hours following the river down to the old pipeline. I saw two people.</p>
+        </div>
+      </li>
+    </ol>
+
 
     <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers Sydney only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
 
@@ -118,43 +184,43 @@
     <h2>Day by day</h2>
     <h3>March: arrival block</h3>
 
-    <div class="day">
+    <div class="day" id="day-1">
       <h3><span class="date">Day 1 · 17 March</span>Land in Sydney</h3>
       <div class="photos"><img src="../img/sydney-blue-mountains/first-day-bush-view.jpg" alt="Looking out over a valley of gum trees from a rocky ledge" width="1200" height="900" loading="lazy"><img src="../img/sydney-blue-mountains/first-day-rock-pools.jpg" alt="Still pools on flat sandstone along a creek in the bush" width="1200" height="900" loading="lazy"></div>
       <p>Arrived in the morning and got an Uber from the airport. Jet lag was pretty good, so I walked to the baker's for bread, had lunch, then went on an afternoon hike in the bush. Evening with family.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-2">
       <h3><span class="date">Day 2 · 18 March</span>Manly and Curl Curl</h3>
       <div class="photos"><img src="../img/sydney-blue-mountains/northern-beaches-rock-pool.jpg" alt="An ocean rock pool and a long sandy beach under grey skies on Sydney's Northern Beaches" width="1200" height="900" loading="lazy"><img src="../img/sydney-blue-mountains/northern-beaches-rock-ledge.jpg" alt="Waves washing over sandstone ledges below a cliff" width="1200" height="900" loading="lazy"></div>
       <p>Caught up with a friend, then walked up Manly Beach, drove to Curl Curl and walked up and down the beach there, watching the waves crash against the rocks. On the walk back it poured down and I got soaked, so I went for lunch at a café. The rain didn't stop, so I popped into an indoor pickleball place nearby. I couldn't get a slot, but I watched for a while.</p>
       <p>A Hunter Valley day trip was a back-up idea in my plan for this day. I didn't do it.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-3">
       <h3><span class="date">Day 3 · 19 March</span>Pickleball, then rain</h3>
       <p>A pickleball drills session in a huge 4-court basketball hall nearer the middle of Sydney. The level was low and it was very hot. In the afternoon I set off for a waterfall walk, stopping for lunch at a sports bar on the way: a burger and the worst pint of Guinness I've ever had. Then it absolutely chucked it down and didn't stop. Plan B was an advanced pickleball group instead, which turned out to be a great level with good matches.</p>
       <p>A Central Coast day trip was a back-up idea in my plan for this day. I didn't do it.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-4">
       <h3><span class="date">Day 4 · 20 March</span>Palm Beach</h3>
       <p>A day out with a friend and her family to the lighthouse at Palm Beach. We walked down the beach, only to be turned away from the walk up because there was a dog with us, and dogs aren't allowed in national parks. Lunch was the next best plan: lobster rolls, chips and a pint. Then it poured on the walk back and we all got wet.</p>
       <p class="tip"><strong>Tip:</strong> if you're travelling with a dog, check the rules first. No dogs in the national park meant no lighthouse.</p>
       <p>A South Coast day trip (Sea Cliff Bridge and Royal National Park) was a back-up idea in my plan for this day. I didn't do it.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-5">
       <h3><span class="date">Day 5 · 21 March</span>A night out in Manly</h3>
       <p>A chilled morning, then a night out with family in Manly. Lots of laughs and a late one.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-6">
       <h3><span class="date">Day 6 · 22 March</span>A family day</h3>
       <p>The best weather so far, and I spent the whole day outside. Plans for the week changed about five times. All good.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-7">
       <h3><span class="date">Day 7 · 23 March</span>A bush walk</h3>
       <div class="photos"><img src="../img/sydney-blue-mountains/bush-walk-river-cascade.jpg" alt="A river tumbling over flat rocks through thick bush" width="1200" height="900" loading="lazy"><img src="../img/sydney-blue-mountains/bush-walk-pipeline.jpg" alt="An old water pipeline and valve running beside a bush track" width="1200" height="900" loading="lazy"></div>
       <p>A great day on a bush walk in St Ives. I only saw two people in 4 hours. I followed the river all the way down to the old pipeline, then went into town for a salmon bagel and a smoothie. Evening at the pub with family.</p>
@@ -166,7 +232,7 @@
 
     <h3>May–June: the final week</h3>
 
-    <div class="day">
+    <div class="day" id="day-8">
       <h3><span class="date">Day 8 · 26 May</span>Bondi to Coogee</h3>
       <div class="photos"><img src="../img/sydney-blue-mountains/bondi-ocean-pool.jpg" alt="The ocean pool at the south end of Bondi with waves breaking beyond it" width="900" height="1200" loading="lazy"><img src="../img/sydney-blue-mountains/coastal-walk-cemetery.jpg" alt="Old headstones in a clifftop cemetery overlooking the sea" width="1200" height="900" loading="lazy"></div>
       <p>It was raining, so I grabbed an umbrella and took a bus, three trains and another bus to Bondi Beach. I walked along the beach and back, had a Mexican lunch, then set off on the Bondi to Coogee coastal walk. It came to 12 km for me; the plan had it at about 6 km. <strong>Very pretty, especially the cemetery by the sea.</strong> It was dark by the time I reached Coogee, so I had a pint and paid to recharge my phone before heading back.</p>
@@ -175,25 +241,25 @@
 
     <p><strong>27–28 May:</strong> I spent these days in <a href="../blue-mountains/">the Blue Mountains</a>, with a night there with family, and was back in Sydney for the night of 28 May.</p>
 
-    <div class="day">
+    <div class="day" id="day-9">
       <h3><span class="date">Day 9 · 29 May</span>Northern Beaches</h3>
       <p>The plan: Manly, Shelly Beach, Freshwater, Curl Curl and Dee Why, with fish and chips. I hired a car from Avis for the day (A$50.46, about £27, via Booking.com Cars) and drove round all the main beaches, then went for a walk at the lighthouse north of the city.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-10">
       <h3><span class="date">Day 10 · 30 May</span>Watsons Bay</h3>
       <div class="photos"><img src="../img/sydney-blue-mountains/the-gap-cliffs.jpg" alt="Waves breaking at the foot of sandstone sea cliffs at The Gap" width="900" height="1200" loading="lazy"><img src="../img/sydney-blue-mountains/sydney-skyline-from-watsons-bay.jpg" alt="The Sydney skyline and Harbour Bridge across a blue harbour" width="1200" height="900" loading="lazy"></div>
       <p>A clear blue day. We walked with family through the local park, had lunch, and spent the day wandering around the area. We walked all along the cliffs. My photos are from The Gap, with the sea crashing below the cliffs, and the view back across the harbour to the city and the Harbour Bridge.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-11">
       <h3><span class="date">Day 11 · 31 May</span>Sydney tourist</h3>
       <p>The plan: the Opera House area, then the BridgeClimb Vivid Summit at 5:05pm (3 hours). Night at The Grace Hotel in the city (shared).</p>
       <p>The BridgeClimb happened, and it was very good during Vivid. It cost A$777.70 for two (about £415), booked direct. The downsides: one climber struggled and slowed the whole group, and there was a lot of waiting around in the wind, so wrap up warm. The walk back into town afterwards was a bit rough, with some locals looking for trouble, so be aware late at night.</p>
       <p>Before the climb, we went up Sydney Tower Eye, with views over the city. We walked all the way round the Opera House, then through the park next to it, and wandered around town.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-12">
       <h3><span class="date">Day 12 · 1 June</span>The harbour, then home</h3>
       <div class="photos"><img src="../img/sydney-blue-mountains/opera-house-from-the-water.jpg" alt="The Sydney Opera House from the water under a clear blue sky" width="1200" height="900" loading="lazy"><img src="../img/sydney-blue-mountains/harbour-bridge-from-below.jpg" alt="Looking up at the Sydney Harbour Bridge from the waterfront below" width="900" height="1200" loading="lazy"></div>
       <p>On the last morning we walked over the Harbour Bridge to Luna Park, and got some really good views back towards the Opera House. Then we headed for the airport, and a day of flying home.</p>
@@ -241,6 +307,7 @@
     <p>My plan had three day trips by car from Sydney as back-up days: the Hunter Valley (about 2 hours' drive north, with wine tastings and gardens), the Central Coast (about 1 hour north, with Brisbane Water National Park walks and Umina and Ettalong beaches) and the South Coast (about 1.5 hours south, with Sea Cliff Bridge and Royal National Park). It also had the Grand Pacific Drive scenic drive (Bald Hill, Sea Cliff Bridge, Nan Tien Temple, Kiama Blowhole). I didn't do any of them, so I can't give a verdict.</p>
 
     <h2>Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>I stayed free with family for 12 of my 13 nights in Sydney. The one hotel night was shared, so the figure shown is my share.</p>
     <div class="table-scroll">
       <table>
@@ -255,17 +322,22 @@
       </table>
     </div>
 
+    <div id="builder-slot"></div>
+
     <p class="trip-nav"><a href="../blue-mountains/">Next trip: The Blue Mountains</a> →</p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js"></script>
+  <script src="/site.js?v=20261215c"></script>
 </body>
 </html>

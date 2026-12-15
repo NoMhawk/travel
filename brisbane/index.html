@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brisbane: a stop between places, not a destination | Proven Routes</title>
   <meta name="description" content="Brisbane as a short stop on the east coast, tested for real: two one-night visits, what they cost, coach times and fares, where I stayed, and why I'd treat it as a stop between places.">
-  <link rel="stylesheet" href="../style.css?v=20261215b">
+  <link rel="stylesheet" href="../style.css?v=20261215c">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/brisbane.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,25 +39,44 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/gold-coast-byron/brisbane-river-skyline.jpg')">
-    <div class="wrap">
-      <h1>Brisbane: a stop between places</h1>
-      <p class="lede">The Brisbane city skyline across the river in the evening</p>
-    </div>
-  </section>
 
-  <main class="wrap">
+  <main>
 
-    <div class="verdict"><strong>Verdict:</strong> Skip it as a place to spend time, and treat it as a stop between places. Honestly, I'm not a fan of Brisbane. Of all the cities on my trip, it's probably the worst laid out.</div>
-
-    <ul class="facts">
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../byron-bay/">← Previous trip along the coast</a> · <a href="../sunshine-coast-noosa/">Next trip →</a></p>
+        <h1>Brisbane: a stop between places</h1>
+        <div class="verdict"><strong>Verdict:</strong> Skip it as a place to spend time, and treat it as a stop between places. Honestly, I'm not a fan of Brisbane. Of all the cities on my trip, it's probably the worst laid out.</div>
+        <ul class="chips">
       <li>2 one-night visits (22 April and 3 May)</li>
       <li>Coach in, train to the airport, on foot in the city</li>
       <li>Solo</li>
       <li>No booked tours</li>
     </ul>
+      </div>
+    </section>
 
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="Brisbane city centre" data-lat="-27.468" data-lng="153.023" data-label="right" data-note="22 April and 3 May. A stop between places. Coaches arrive at Roma Street.">
+        <img src="../img/sunshine-coast-kgari/brisbane-city-hall.jpg" alt="Brisbane city centre" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> Brisbane city centre</h3>
+          <p class="when">22 April and 3 May · <a href="#day-1">read the day</a></p>
+          <p>A stop between places. Coaches arrive at Roma Street.</p>
+        </div>
+      </li>
+    </ol>
+
 
     <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers Brisbane only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
 
@@ -93,18 +113,18 @@
 
     <h2>Day by day</h2>
 
-    <div class="day">
+    <div class="day" id="day-1">
       <h3><span class="date">Day 1 · 22 April</span>Bus to Brisbane</h3>
       <div class="photos single"><img src="../img/gold-coast-byron/brisbane-river-skyline.jpg" alt="The Brisbane city skyline across the river in the evening" width="1200" height="900" loading="lazy"></div>
       <p>It started wet and cloudy, and luckily I had an early bus to Brisbane, where the forecast was better. A good trip. In Brisbane I stayed at YHA Brisbane City, my first hostel of the trip, wandered round the city for a few hours, then played competitive pickleball in the evening. A really good night. The shared room was noisy, though, so I didn't sleep well.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-2">
       <h3><span class="date">Day 2 · 23 April</span>On to the Sunshine Coast</h3>
       <p>A really good breakfast, where the owner gave me tips for where to go next. I didn't really get on with Brisbane, so I took an earlier bus on to the Sunshine Coast. That's the <a href="../sunshine-coast-noosa/">next trip</a>.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-3">
       <h3><span class="date">Day 3 · 3 May</span>Back to Brisbane</h3>
       <div class="photos"><img src="../img/sunshine-coast-kgari/brisbane-city-hall.jpg" alt="Brisbane City Hall's clock tower between modern towers" width="900" height="1200" loading="lazy"><img src="../img/sunshine-coast-kgari/brisbane-sunset.jpg" alt="Sunset over Brisbane rooftops and the hills beyond" width="1200" height="900" loading="lazy"></div>
       <p>I had to come back to Brisbane for the flight the next day. An easy coach journey with Premier. Soho Brisbane was fine. Mexican lunch in town, then pickleball in a sketchy part of town: the games went well, but I was glad to get out before dark. Italian on the river in the evening (lasagne, just OK), a couple of beers on the way home, a live band and a jazz club.</p>
@@ -144,6 +164,7 @@
     </div>
 
     <h2>Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>Prices are what I paid, in A$, for the room or bed. I was on my own, so a couple sharing a room would pay less each. I booked both on Booking.com.</p>
     <div class="table-scroll">
       <table>
@@ -155,17 +176,22 @@
       </table>
     </div>
 
+    <div id="builder-slot"></div>
+
     <p class="trip-nav">← <a href="../byron-bay/">Previous trip along the coast</a> · <a href="../sunshine-coast-noosa/">Next trip</a> →</p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js"></script>
+  <script src="/site.js?v=20261215c"></script>
 </body>
 </html>

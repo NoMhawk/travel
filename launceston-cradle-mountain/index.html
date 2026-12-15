@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Launceston and Cradle Mountain: Dove Lake and Hollybank | Proven Routes</title>
   <meta name="description" content="Launceston and Cradle Mountain, tested for real: Hollybank, the Dove Lake walk, what it cost, weather plan B, and what to do, do differently or skip.">
-  <link rel="stylesheet" href="../style.css?v=20261215b">
+  <link rel="stylesheet" href="../style.css?v=20261215c">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/launceston-cradle-mountain.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,25 +39,59 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/tasmania/cover-cradle-dove-lake.jpg')">
-    <div class="wrap">
-      <h1>Launceston and Cradle Mountain</h1>
-      <p class="lede">Dove Lake from Marions Lookout, Cradle Mountain</p>
-    </div>
-  </section>
 
-  <main class="wrap">
+  <main>
 
-    <div class="verdict"><strong>Verdict:</strong> <strong>Cradle Mountain:</strong> definitely worth the risk, even in poor weather. <strong>Hollybank Segway:</strong> skip it.</div>
-
-    <ul class="facts">
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../freycinet-bay-of-fires/">← Freycinet and the Bay of Fires</a> · <a href="../strahan-west-coast/">Strahan and the west coast →</a></p>
+        <h1>Launceston and Cradle Mountain</h1>
+        <div class="verdict"><strong>Verdict:</strong> <strong>Cradle Mountain:</strong> definitely worth the risk, even in poor weather. <strong>Hollybank Segway:</strong> skip it.</div>
+        <ul class="chips">
       <li>2 days (2 and 3 April)</li>
       <li>Hire car</li>
       <li>Solo</li>
       <li>Booked tours: Segway and zipline at Hollybank (the zipline didn't run)</li>
     </ul>
+      </div>
+    </section>
 
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place no-photo" id="place-1" data-n="1" data-name="Hollybank" data-lat="-41.338" data-lng="147.239" data-label="right" data-note="2 April. A Segway tour. The zipline didn&#x27;t run. Skip it.">
+        <div>
+          <h3><span class="n">1</span> Hollybank</h3>
+          <p class="when">2 April · <a href="#day-1">read the day</a></p>
+          <p>A Segway tour. The zipline didn&#x27;t run. Skip it.</p>
+        </div>
+      </li>
+      <li class="place" id="place-2" data-n="2" data-name="Promised Land" data-lat="-41.446" data-lng="146.427" data-label="right" data-note="2 April. The AAA Granary cottage, my base for Cradle Mountain.">
+        <img src="../img/tasmania/promised-land-paddock.jpg" alt="Promised Land" loading="lazy">
+        <div>
+          <h3><span class="n">2</span> Promised Land</h3>
+          <p class="when">2 April · <a href="#day-1">read the day</a></p>
+          <p>The AAA Granary cottage, my base for Cradle Mountain.</p>
+        </div>
+      </li>
+      <li class="place" id="place-3" data-n="3" data-name="Dove Lake and Marions Lookout" data-lat="-41.65" data-lng="145.955" data-label="left" data-note="3 April. Absolutely stunning, with sleet and snow at the top. Worth the risk, even in poor weather.">
+        <img src="../img/tasmania/cradle-boardwalk.jpg" alt="Dove Lake and Marions Lookout" loading="lazy">
+        <div>
+          <h3><span class="n">3</span> Dove Lake and Marions Lookout</h3>
+          <p class="when">3 April · <a href="#day-2">read the day</a></p>
+          <p>Absolutely stunning, with sleet and snow at the top. Worth the risk, even in poor weather.</p>
+        </div>
+      </li>
+    </ol>
+
 
     <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers Launceston and Cradle Mountain only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
 
@@ -95,14 +130,14 @@
 
     <h2>Day by day</h2>
 
-    <div class="day">
+    <div class="day" id="day-1">
       <h3><span class="date">Day 1 · 2 April</span>Hollybank, then the cottage</h3>
       <div class="photos single"><img src="../img/tasmania/promised-land-paddock.jpg" alt="Open farmland with a lone tree and a horse near the cottage at Promised Land" width="1200" height="900" loading="lazy"></div>
       <p>I'd booked a Segway tour and a zipline tour at Hollybank, 2 hours away. When I arrived, they told me the zipline wasn't running because there weren't enough people. They hadn't phoned to tell me because I was booked on the Segway anyway. The Segway was OK, but with only two other, slow riders it didn't really work.</p>
       <p>Then to the AAA Granary cottage at Promised Land. It was probably lovely when it was built in the 70s, but it hasn't been touched since: loose sofa springs, weak water, a tiny shower and poor heating. The views are amazing, though, and I had a 4-bed cottage to myself.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-2">
       <h3><span class="date">Day 2 · 3 April</span>Cradle Mountain</h3>
       <div class="photos single"><img src="../img/tasmania/cradle-boardwalk.jpg" alt="The boardwalk down to Dove Lake with Cradle Mountain behind" width="1200" height="900" loading="lazy"></div>
       <p>I'd set aside two days for the summit. The forecast for that day was high gusty winds and cloud; the next day looked clearer. I went anyway, planning just the Dove Lake walk. Three-quarters of the way round I had the time and energy, so I climbed up to Marions Lookout. It was absolutely stunning, with sleet and snow at the top at times. I didn't make the summit, but it was <strong>definitely worth the risk</strong>.</p>
@@ -138,6 +173,7 @@
     </div>
 
     <h2>Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>Prices are what I paid for the room. I was on my own, so a couple sharing would pay half each. I booked this one on Booking.com.</p>
     <div class="table-scroll">
       <table>
@@ -149,18 +185,23 @@
       </table>
     </div>
 
+    <div id="builder-slot"></div>
+
     <p class="trip-nav">← <a href="../freycinet-bay-of-fires/">Freycinet and the Bay of Fires</a> · <a href="../strahan-west-coast/">Strahan and the west coast</a> →</p>
     <p class="trip-nav"><a href="../tasmania/">Back to the full loop</a></p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js"></script>
+  <script src="/site.js?v=20261215c"></script>
 </body>
 </html>

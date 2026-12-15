@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Byron Bay: diving, dolphins and the hinterland, with real costs | Proven Routes</title>
   <meta name="description" content="Six nights in Byron Bay, tested for real: diving Julian Rocks, kayaking with dolphins, surfing, the hinterland, what it cost, weather plan B, and what to do or skip.">
-  <link rel="stylesheet" href="../style.css?v=20261215b">
+  <link rel="stylesheet" href="../style.css?v=20261215c">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/byron-bay.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,25 +39,75 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/gold-coast-byron/cover-broken-head.jpg')">
-    <div class="wrap">
-      <h1>Byron Bay: a dive, dolphins and the hinterland</h1>
-      <p class="lede">The coast near Broken Head, south of Byron Bay</p>
-    </div>
-  </section>
 
-  <main class="wrap">
+  <main>
 
-    <div class="verdict"><strong>Verdict:</strong> Worth the visit, but far more commercial than I expected. The countryside around it was lovely.</div>
-
-    <ul class="facts">
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../gold-coast/">← The Gold Coast</a> · <a href="../brisbane/">Brisbane →</a></p>
+        <h1>Byron Bay: a dive, dolphins and the hinterland</h1>
+        <div class="verdict"><strong>Verdict:</strong> Worth the visit, but far more commercial than I expected. The countryside around it was lovely.</div>
+        <ul class="chips">
       <li>6 nights (16 to 22 April)</li>
       <li>Coach in and out, plus 1 day's car hire</li>
       <li>Solo</li>
       <li>3 booked tours</li>
     </ul>
+      </div>
+    </section>
 
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="The Pass and Main Beach" data-lat="-28.637" data-lng="153.627" data-label="right" data-note="16, 19 and 20 April. Surfing The Pass, and sea kayaking with more than 30 dolphins.">
+        <img src="../img/gold-coast-byron/byron-beach-headland.jpg" alt="The Pass and Main Beach" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> The Pass and Main Beach</h3>
+          <p class="when">16, 19 and 20 April · <a href="#day-5">read the day</a></p>
+          <p>Surfing The Pass, and sea kayaking with more than 30 dolphins.</p>
+        </div>
+      </li>
+      <li class="place no-photo" id="place-2" data-n="2" data-name="Julian Rocks" data-lat="-28.611" data-lng="153.628" data-label="right" data-note="17 April. A dive with over 20 leopard sharks, a grey nurse shark and a turtle.">
+        <div>
+          <h3><span class="n">2</span> Julian Rocks</h3>
+          <p class="when">17 April · <a href="#day-2">read the day</a></p>
+          <p>A dive with over 20 leopard sharks, a grey nurse shark and a turtle.</p>
+        </div>
+      </li>
+      <li class="place" id="place-3" data-n="3" data-name="Broken Head" data-lat="-28.71" data-lng="153.617" data-label="right" data-note="18 April. The last stop on the Behind The Bay tour.">
+        <img src="../img/gold-coast-byron/byron-rocky-headland.jpg" alt="Broken Head" loading="lazy">
+        <div>
+          <h3><span class="n">3</span> Broken Head</h3>
+          <p class="when">18 April · <a href="#day-3">read the day</a></p>
+          <p>The last stop on the Behind The Bay tour.</p>
+        </div>
+      </li>
+      <li class="place" id="place-4" data-n="4" data-name="Killen Falls" data-lat="-28.746" data-lng="153.497" data-label="left" data-note="18 April. You can swim at the bottom and stand under the falls.">
+        <img src="../img/gold-coast-byron/killen-falls.jpg" alt="Killen Falls" loading="lazy">
+        <div>
+          <h3><span class="n">4</span> Killen Falls</h3>
+          <p class="when">18 April · <a href="#day-3">read the day</a></p>
+          <p>You can swim at the bottom and stand under the falls.</p>
+        </div>
+      </li>
+      <li class="place" id="place-5" data-n="5" data-name="Nimbin and the hinterland" data-lat="-28.596" data-lng="153.223" data-label="right" data-note="21 April. A hire car day inland, via a couple of waterfalls.">
+        <img src="../img/gold-coast-byron/hinterland-waterfall.jpg" alt="Nimbin and the hinterland" loading="lazy">
+        <div>
+          <h3><span class="n">5</span> Nimbin and the hinterland</h3>
+          <p class="when">21 April · <a href="#day-6">read the day</a></p>
+          <p>A hire car day inland, via a couple of waterfalls.</p>
+        </div>
+      </li>
+    </ol>
+
 
     <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers Byron Bay only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
 
@@ -92,20 +143,20 @@
 
     <h2>Day by day</h2>
 
-    <div class="day">
+    <div class="day" id="day-1">
       <h3><span class="date">Day 1 · 16 April</span>Bus to Byron Bay</h3>
       <div class="photos single"><img src="../img/gold-coast-byron/byron-rocky-headland.jpg" alt="Waves breaking on dark rocks below a wooded headland near Byron Bay" width="900" height="1200" loading="lazy"></div>
       <p>The 8am bus had a problem and turned up at 10, so I got to Byron around midday. That worked out well, because my room was ready. Lunch, then a 4-mile walk down the beach and back. The waves were messy, but The Pass looked like a great spot to try surfing. A couple of hours on the laptop finishing the PADI e-learning for the dive, Thai for dinner and an early night.</p>
       <p class="tip"><strong>Tip:</strong> I had PADI e-learning to finish before the dive refresher, so leave a couple of hours for it.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-2">
       <h3><span class="date">Day 2 · 17 April</span>Scuba at Julian Rocks</h3>
       <div class="photos"><img src="../img/gold-coast-byron/cape-byron-lighthouse.jpg" alt="The white Cape Byron lighthouse in evening light" width="900" height="1200" loading="lazy"><img src="../img/gold-coast-byron/byron-sunset-hinterland.jpg" alt="An orange sunset over the hills behind Byron Bay, with cloud low on the horizon" width="1200" height="900" loading="lazy"></div>
       <p>Sunrise coffee at the cabin, then the dive centre (Sundive, booked direct) for a pool refresher on the kit. Then out to Julian Rocks for a 40-minute dive. We were lucky: over 20 leopard sharks, a big grey nurse shark, a turtle, a big lionfish, and a black and white angelfish about a foot across, inches from my mask. A lovely lunch and a rest after. I went to watch the sunset by the lighthouse, but it was overcrowded and cloudy on the horizon.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-3">
       <h3><span class="date">Day 3 · 18 April</span>Killen Falls, the tea tree lake and Broken Head</h3>
       <div class="photos"><img src="../img/gold-coast-byron/killen-falls.jpg" alt="Killen Falls pouring into a dark pool under trees, with a swimmer small in the distance" width="900" height="1200" loading="lazy"><img src="../img/gold-coast-byron/fruit-bats.jpg" alt="Fruit bats hanging in a tree against a blue sky near Byron Bay" width="900" height="1200" loading="lazy"></div>
       <p>I booked the Behind The Bay tour because it was easier than hiring a car. Killen Falls was pretty cool: you can swim at the bottom and stand under the falls. Then paddleboarding on a freshwater lake surrounded by tea trees, which turns the water brown. We chilled there for a couple of hours, then stopped at Broken Head on the way back. I spotted fruit bats near Byron.</p>
@@ -113,27 +164,27 @@
       <p class="tip"><strong>Tip:</strong> Byron was rammed on the Saturday night. I grabbed a pizza and had an early night.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-4">
       <h3><span class="date">Day 4 · 19 April</span>Sea kayaking with dolphins</h3>
       <p>The Byron Bay Sea Kayak Tour, and by pure luck the flattest conditions for weeks. Turtles in the distance on the way out, and no dolphins after several stops. Then I spotted some in the surf, a long way off. Over the next hour we saw more than 30, mostly in small groups of 3 to 6, just cruising around. Some came within 10 feet of the kayak. <strong>Ace.</strong> We stopped for a swim on the way back (several people lost their sunglasses), and I spooked a big loggerhead turtle and saw a baby one. A long lunch and some time on the beach after. Just after sunset I watched thousands of fruit bats take off. Ramen for dinner.</p>
       <p><span class="book pending">Viator (link coming)</span></p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-5">
       <h3><span class="date">Day 5 · 20 April</span>Surfing The Pass</h3>
       <div class="photos"><img src="../img/gold-coast-byron/byron-beach-headland.jpg" alt="A wide, quiet Byron Bay beach with a green headland behind" width="1200" height="900" loading="lazy"><img src="../img/gold-coast-byron/byron-beach-shoreline.jpg" alt="Small waves running up golden sand below a wooded headland at Byron Bay" width="900" height="1200" loading="lazy"></div>
       <p>I hired a board from <a href="https://byronmobileboardhire.com/surfboards">Byron Mobile Board Hire</a> and spent a big chunk of the day in the water. They dropped the board off at the beach and collected it when I'd finished, which was extremely good. I'd 100% recommend them and use them again. Great fun. The sun was fierce even with suncream on, so next time I'd wear a rash vest. More fruit bats in the evening.</p>
       <p class="tip"><strong>Tip:</strong> wear a rash vest, not just suncream.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-6">
       <h3><span class="date">Day 6 · 21 April</span>The hinterland and Nimbin</h3>
       <div class="photos"><img src="../img/gold-coast-byron/hinterland-rainforest-boardwalk.jpg" alt="A boardwalk winding through tall rainforest in the hills behind Byron Bay" width="900" height="1200" loading="lazy"><img src="../img/gold-coast-byron/hinterland-waterfall.jpg" alt="A tall, thin waterfall dropping down a dark cliff into a pool in the hinterland" width="900" height="1200" loading="lazy"></div>
       <p>The weather looked marginal, so I hired a car from <a href="http://www.simmonsbyronbay.com.au/">Simmons Byron Bay</a>, a local service station, and headed inland towards Nimbin, via a couple of waterfalls. The car was nothing amazing but good enough for what I needed. The waterfalls were pretty. I saw a snake warming up on the dirt road and only one other person in 2 hours. Perfect. Nimbin itself was really disappointing. It's a very small town that clearly has a lot of problems, and there is an odd divide between the struggling local community and the tourists who come to look around. I wouldn't bother again. I drove back through a couple of small towns, then stopped at a really nice treetop bar for fries and a beer, until it got very busy.</p>
       <p class="tip"><strong>Tip:</strong> the hire car had an Apple tracker (an AirTag) inside, so your phone may warn you about it.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-7">
       <h3><span class="date">Day 7 · 22 April</span>Coach to Brisbane</h3>
       <p>It started wet and cloudy, and luckily I had an early bus to Brisbane, where the forecast was better. A good trip. What I did in Brisbane is on the <a href="../brisbane/">Brisbane page</a>.</p>
     </div>
@@ -178,6 +229,7 @@
     <p>An idea from my plan I didn't get to (untested): the Cape Byron Lighthouse walk (3.7 km loop) with a swim at Wategos or The Pass.</p>
 
     <h2>Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>The price is what I paid, in A$, for the room. I was on my own, so a couple sharing a room would pay half each. I booked it on Booking.com.</p>
     <div class="table-scroll">
       <table>
@@ -188,17 +240,22 @@
       </table>
     </div>
 
+    <div id="builder-slot"></div>
+
     <p class="trip-nav">← <a href="../gold-coast/">The Gold Coast</a> · <a href="../brisbane/">Brisbane</a> →</p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js"></script>
+  <script src="/site.js?v=20261215c"></script>
 </body>
 </html>

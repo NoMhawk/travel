@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Freycinet and the Bay of Fires: Wineglass Bay and orange rocks | Proven Routes</title>
   <meta name="description" content="Freycinet and the Bay of Fires, tested for real: Wineglass Bay, a huge black ray at Skeleton Bay, what it cost, and what to do or do differently.">
-  <link rel="stylesheet" href="../style.css?v=20261215b">
+  <link rel="stylesheet" href="../style.css?v=20261215c">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <!-- search-appearance -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
   <meta name="twitter:image" content="https://provenroutes.com/img/og/freycinet-bay-of-fires.jpg">
   <!-- /search-appearance -->
 </head>
-<body>
+<body class="area-page">
 
   <header class="site-header">
     <div class="wrap">
@@ -38,25 +39,59 @@
     </div>
   </header>
 
-  <section class="hero-photo" style="background-image:url('../img/tasmania/bay-of-fires-orange-rocks.jpg')">
-    <div class="wrap">
-      <h1>Freycinet and the Bay of Fires</h1>
-      <p class="lede">Orange lichen-covered boulders at the Bay of Fires</p>
-    </div>
-  </section>
 
-  <main class="wrap">
+  <main>
 
-    <div class="verdict"><strong>Verdict:</strong> <strong>Wineglass Bay:</strong> definitely worth it. <strong>Bay of Fires:</strong> worth it, and I'd give it two nights rather than one.</div>
-
-    <ul class="facts">
+    <section class="title-band">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html#trips">All trips</a> · <a href="../tasman-peninsula-port-arthur/">← The Tasman Peninsula and Port Arthur</a> · <a href="../launceston-cradle-mountain/">Launceston and Cradle Mountain →</a></p>
+        <h1>Freycinet and the Bay of Fires</h1>
+        <div class="verdict"><strong>Verdict:</strong> <strong>Wineglass Bay:</strong> definitely worth it. <strong>Bay of Fires:</strong> worth it, and I'd give it two nights rather than one.</div>
+        <ul class="chips">
       <li>1½ days (the afternoon of 31 March, and 1 April)</li>
       <li>Hire car</li>
       <li>Solo</li>
       <li>Booked tours: none</li>
     </ul>
+      </div>
+    </section>
 
-    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
+    <section class="map-band" aria-label="Map of the places I went">
+      <div class="wrap">
+        <div id="area-map"></div>
+        <p class="map-caption">Tap a number or a name for my note on that place. Drag and zoom to explore. Positions are approximate.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+    <h2>The places on the map</h2>
+    <ol class="places">
+      <li class="place" id="place-1" data-n="1" data-name="Wineglass Bay" data-lat="-42.165" data-lng="148.3" data-label="right" data-note="31 March. Steps up to the lookout (epic), down to the beach, then the 8 km long way back.">
+        <img src="../img/tasmania/wineglass-bay-lookout.jpg" alt="Wineglass Bay" loading="lazy">
+        <div>
+          <h3><span class="n">1</span> Wineglass Bay</h3>
+          <p class="when">31 March · <a href="#day-1">read the day</a></p>
+          <p>Steps up to the lookout (epic), down to the beach, then the 8 km long way back.</p>
+        </div>
+      </li>
+      <li class="place" id="place-2" data-n="2" data-name="Bay of Fires" data-lat="-41.23" data-lng="148.3" data-label="right" data-note="1 April. The orange rocks and sandy beaches. Give it two nights, not one.">
+        <img src="../img/tasmania/bay-of-fires-orange-rocks.jpg" alt="Bay of Fires" loading="lazy">
+        <div>
+          <h3><span class="n">2</span> Bay of Fires</h3>
+          <p class="when">1 April · <a href="#day-2">read the day</a></p>
+          <p>The orange rocks and sandy beaches. Give it two nights, not one.</p>
+        </div>
+      </li>
+      <li class="place no-photo" id="place-3" data-n="3" data-name="Eddystone Point lighthouse" data-lat="-40.993" data-lng="148.348" data-label="left" data-note="1 April. Hours on gravel roads for lighthouses and black rocks.">
+        <div>
+          <h3><span class="n">3</span> Eddystone Point lighthouse</h3>
+          <p class="when">1 April · <a href="#day-2">read the day</a></p>
+          <p>Hours on gravel roads for lighthouses and black rocks.</p>
+        </div>
+      </li>
+    </ol>
+
 
     <p><em>One of the trips from my 11 weeks on Australia's east coast and Tasmania. This page covers Freycinet and the Bay of Fires only, as a trip on its own. To combine it with other areas, see <a href="../plan-your-route/">Plan your route</a>.</em></p>
 
@@ -100,13 +135,13 @@
 
     <h2>Day by day</h2>
 
-    <div class="day">
+    <div class="day" id="day-1">
       <h3><span class="date">Day 1 · 31 March</span>Wineglass Bay</h3>
       <div class="photos single"><img src="../img/tasmania/wineglass-bay-lookout.jpg" alt="Wineglass Bay from the lookout, a curve of white sand and blue water" width="900" height="1200" loading="lazy"></div>
       <p>From Port Arthur it was 3 hours north, including an hour of dirt-road diversion through what looked like rolling English hills. On to Freycinet. At Wineglass Bay I did the steps up to the lookout (epic), ran down to the beach, saw wallabies and then marched the 8 km long way back. I only just made it, but I found the best beach yet on the way. <strong>Definitely worth it.</strong> I stayed in a cabin at BIG4 Iluka. A campsite isn't my thing, but it was the only reasonably priced option I could find.</p>
     </div>
 
-    <div class="day">
+    <div class="day" id="day-2">
       <h3><span class="date">Day 2 · 1 April</span>Bay of Fires</h3>
       <div class="photos"><img src="../img/tasmania/bay-of-fires-orange-rocks.jpg" alt="Orange lichen-covered boulders at the Bay of Fires" width="1200" height="900" loading="lazy"><img src="../img/tasmania/bay-of-fires-beach.jpg" alt="White sand and turquoise water at the Bay of Fires" width="1200" height="900" loading="lazy"></div>
       <p>Dropped my bags at Georges Bay Apartments in St Helens and carried on. I had six stops planned and reordered them on the day:</p>
@@ -143,6 +178,7 @@
     </div>
 
     <h2>Where I stayed</h2>
+    <p class="ad-note"><strong>Ad: some booking links on this page are, or will be, affiliate links.</strong> If you book through them I may earn a small commission, at no extra cost to you. I only link to places and trips I actually used and paid for myself, and I say plainly when something wasn't worth it.</p>
     <p>Prices are what I paid for the room. I was on my own, so a couple sharing would pay half each. I booked both of these on Booking.com.</p>
     <div class="table-scroll">
       <table>
@@ -155,18 +191,23 @@
       </table>
     </div>
 
+    <div id="builder-slot"></div>
+
     <p class="trip-nav">← <a href="../tasman-peninsula-port-arthur/">The Tasman Peninsula and Port Arthur</a> · <a href="../launceston-cradle-mountain/">Launceston and Cradle Mountain</a> →</p>
     <p class="trip-nav"><a href="../tasmania/">Back to the full loop</a></p>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Proven Routes</strong>: trips I've actually done, with real costs and straight verdicts. Starting with 11 weeks on Australia's east coast and Tasmania.</p>
-      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and every page that has them says so at the top.</p>
-      <p>All photos on this site are my own, taken on the trip.</p>
+      <p><strong>About links on this site:</strong> some links are affiliate links. If you book through them I may earn a small commission, at no extra cost to you. I only link to things I actually used and paid for, and pages that have them say so next to the links.</p>
+      <p>All photos on this site are my own, taken on the trip. Map tiles © Esri and others.</p>
       <p><a href="../index.html#trips">← All trips</a></p>
     </div>
   </footer>
-  <script src="/site.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/area-map.js"></script>
+  <script src="/site.js?v=20261215c"></script>
 </body>
 </html>

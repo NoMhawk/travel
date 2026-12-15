@@ -31,7 +31,7 @@
     var icon = L.divIcon({ className: 'map-pin', html: '<b>' + esc(n) + '</b>', iconSize: [30, 30], iconAnchor: [15, 15] });
     var m = L.marker([lat, lng], { icon: icon, title: name, keyboard: true }).addTo(map);
     var off = dir === 'top' ? [0, -14] : dir === 'bottom' ? [0, 14] : [dir === 'left' ? -14 : 14, 0];
-    m.bindTooltip(esc(name), { permanent: true, direction: dir, offset: off, className: 'map-label' });
+    m.bindTooltip(esc(name), { permanent: true, direction: dir, offset: off, className: 'map-label', interactive: true });
     var note = li.getAttribute('data-note') || '';
     m.bindPopup('<b>' + esc(n) + '. ' + esc(name) + '</b>' + (note ? '<br>' + esc(note) : '') +
       '<br><a href="#' + li.id + '">Read more</a>');
