@@ -107,6 +107,21 @@ P = {
     "Port Douglas": (145.46, -16.48),
 }
 
+# Which page each stop opens.
+PAGES = {
+    "Sydney": "sydney", "Blue Mountains": "blue-mountains",
+    "Hobart": "hobart-bruny-mt-field", "Bruny Island": "hobart-bruny-mt-field",
+    "Mt Field": "hobart-bruny-mt-field", "Port Arthur": "tasman-peninsula-port-arthur",
+    "Freycinet": "freycinet-bay-of-fires", "Bay of Fires": "freycinet-bay-of-fires",
+    "Launceston": "launceston-cradle-mountain", "Cradle Mountain": "launceston-cradle-mountain",
+    "Strahan": "strahan-west-coast",
+    "Gold Coast": "gold-coast", "Byron Bay": "byron-bay", "Brisbane": "brisbane",
+    "Sunshine Coast": "sunshine-coast-noosa", "Noosa": "sunshine-coast-noosa", "K'gari": "kgari",
+    "Airlie Beach": "whitsundays", "Townsville": "magnetic-island-mission-beach",
+    "Magnetic Island": "magnetic-island-mission-beach", "Mission Beach": "magnetic-island-mission-beach",
+    "Cairns": "cairns", "Port Douglas": "port-douglas-daintree",
+}
+
 # Ground legs (car, coach, train, ferry, tour), drawn solid.
 GROUND = [
     ["Sydney", "Blue Mountains"],
@@ -202,8 +217,9 @@ def main(au, other):
         a(f'<polyline points="{pts}" fill="none" stroke="{ROUTE}" stroke-width="5" stroke-linejoin="round" '
           f'stroke-linecap="round"/>')
 
-    # Leader lines and labels.
+    # Leader lines and labels, each a link to its trip page.
     for name, stop, lx, ly, anchor, sub in LABELS:
+        a(f'<a href="/{"tasmania" if name == "Tasmania" else PAGES[stop]}/" class="map-link">')
         sx, sy = xy(*P[stop])
         ex = lx - 10 if anchor == "start" else lx + 10
         a(f'<path d="M{sx:.1f},{sy:.1f} L{ex:.0f},{ly - 8:.0f}" stroke="{MUTED}" stroke-width="1.2" '
@@ -211,12 +227,18 @@ def main(au, other):
         text(lx, ly, name, 30, INK, anchor, "600")
         if sub:
             text(lx, ly + 26, sub, 21, MUTED, anchor)
+        wid = max(len(name) * 17, len(sub or "") * 11) + 10
+        x0 = lx - 5 if anchor == "start" else lx - wid
+        a(f'<rect x="{x0:.0f}" y="{ly - 30:.0f}" width="{wid:.0f}" height="{62 if sub else 40}" '
+          f'fill="transparent"/></a>')
 
     # Stop dots.
     for name, (lon, lat) in P.items():
         x, y = xy(lon, lat)
         r = 9 if name in ("Sydney",) else 6.5
-        a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{ROUTE}" stroke-width="3.5"/>')
+        a(f'<a href="/{PAGES[name]}/" class="map-link"><title>{name}</title>'
+          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="14" fill="transparent"/>'
+          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{ROUTE}" stroke-width="3.5"/></a>')
 
     # Title block and legend.
     a(f'<rect x="36" y="36" width="560" height="196" rx="14" fill="#fff" opacity=".93"/>')
@@ -385,12 +407,16 @@ if __name__ == "__main__":
         with open(dest, "w", encoding="utf-8") as fh:
             fh.write(fn(au, other))
         print("wrote", os.path.normpath(dest), os.path.getsize(dest), "bytes")
-    # The Tasmania page carries the map inline so its places can be clicked.
-    page = os.path.join(here, "..", "tasmania", "index.html")
-    html = open(page, encoding="utf-8").read()
-    start, end = "<!-- tasmania-map -->", "<!-- /tasmania-map -->"
-    if start in html:
-        svg = tasmania(au, other).replace(f' width="{W}" height="{H}"', "", 1)
+    # Pages carry their map inline so its places can be clicked.
+    for rel, marker, fn in [("tasmania/index.html", "tasmania-map", tasmania),
+                            ("index.html", "route-map", main),
+                            ("my-full-route/index.html", "route-map", main)]:
+        page = os.path.join(here, "..", rel)
+        html = open(page, encoding="utf-8").read()
+        start, end = f"<!-- {marker} -->", f"<!-- /{marker} -->"
+        if start not in html:
+            continue
+        svg = fn(au, other).replace(f' width="{W}" height="{H}"', "", 1)
         i, j = html.index(start) + len(start), html.index(end)
         html = html[:i] + "\n" + svg + "\n" + html[j:]
         open(page, "w", encoding="utf-8").write(html)

@@ -30,62 +30,88 @@
 <polyline points="1083.2,378.3 1026.4,344.4 1027.0,340.0" fill="none" stroke="#d0562a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="1026.4,344.4 1004.9,297.7 995.0,265.8 985.7,251.1" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>
 <polyline points="1026.4,344.4 1004.9,297.7 995.0,265.8 985.7,251.1" fill="none" stroke="#d0562a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<a href="/port-douglas-daintree/" class="map-link">
 <path d="M985.7,251.1 L1170,230" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1180" y="238" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Port Douglas</text>
 <text x="1180" y="264" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#6b675f" text-anchor="start" font-weight="normal" >and the Daintree</text>
+<rect x="1175" y="208" width="214" height="62" fill="transparent"/></a>
+<a href="/cairns/" class="map-link">
 <path d="M995.0,265.8 L1170,292" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1180" y="300" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Cairns</text>
+<rect x="1175" y="270" width="112" height="40" fill="transparent"/></a>
+<a href="/magnetic-island-mission-beach/" class="map-link">
 <path d="M1004.9,297.7 L1170,344" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1180" y="352" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Mission Beach</text>
+<rect x="1175" y="322" width="231" height="40" fill="transparent"/></a>
+<a href="/magnetic-island-mission-beach/" class="map-link">
 <path d="M1027.0,340.0 L1200,404" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1210" y="412" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Magnetic Island</text>
 <text x="1210" y="438" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#6b675f" text-anchor="start" font-weight="normal" >and Townsville</text>
+<rect x="1205" y="382" width="265" height="62" fill="transparent"/></a>
+<a href="/whitsundays/" class="map-link">
 <path d="M1083.2,378.3 L1250,480" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1260" y="488" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >The Whitsundays</text>
 <text x="1260" y="514" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#6b675f" text-anchor="start" font-weight="normal" >Airlie Beach</text>
+<rect x="1255" y="458" width="265" height="62" fill="transparent"/></a>
+<a href="/kgari/" class="map-link">
 <path d="M1215.7,545.4 L1340,592" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1350" y="600" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >K'gari</text>
 <text x="1350" y="626" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#6b675f" text-anchor="start" font-weight="normal" >3-day 4WD tour</text>
+<rect x="1345" y="570" width="164" height="62" fill="transparent"/></a>
+<a href="/sunshine-coast-noosa/" class="map-link">
 <path d="M1213.9,583.7 L1340,656" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1350" y="664" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Noosa</text>
 <text x="1350" y="690" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#6b675f" text-anchor="start" font-weight="normal" >and the Sunshine Coast</text>
+<rect x="1345" y="634" width="252" height="62" fill="transparent"/></a>
+<a href="/brisbane/" class="map-link">
 <path d="M1212.1,619.9 L1340,720" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1350" y="728" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Brisbane</text>
+<rect x="1345" y="698" width="146" height="40" fill="transparent"/></a>
+<a href="/gold-coast/" class="map-link">
 <path d="M1224.1,637.7 L1340,772" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1350" y="780" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Gold Coast</text>
+<rect x="1345" y="750" width="180" height="40" fill="transparent"/></a>
+<a href="/byron-bay/" class="map-link">
 <path d="M1229.5,659.2 L1340,824" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1350" y="832" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Byron Bay</text>
+<rect x="1345" y="802" width="163" height="40" fill="transparent"/></a>
+<a href="/sydney/" class="map-link">
 <path d="M1157.7,834.8 L1320,952" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1330" y="960" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Sydney</text>
 <text x="1330" y="986" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#6b675f" text-anchor="start" font-weight="normal" >start and finish</text>
+<rect x="1325" y="930" width="186" height="62" fill="transparent"/></a>
+<a href="/blue-mountains/" class="map-link">
 <path d="M1130.8,829.4 L1090,852" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1080" y="860" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="end" font-weight="600" >Blue Mountains</text>
+<rect x="832" y="830" width="248" height="40" fill="transparent"/></a>
+<a href="/tasmania/" class="map-link">
 <path d="M1070.1,1111.7 L1290,1142" stroke="#6b675f" stroke-width="1.2" fill="none" opacity=".55"/>
 <text x="1300" y="1150" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" fill="#2b2a27" text-anchor="start" font-weight="600" >Tasmania</text>
 <text x="1300" y="1176" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#6b675f" text-anchor="start" font-weight="normal" >12-day loop by car</text>
-<circle cx="1157.7" cy="834.8" r="9" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1130.8" cy="829.4" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1041.6" cy="1137.2" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1041.6" cy="1151.3" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1057.2" cy="1145.9" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1070.1" cy="1111.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1070.1" cy="1080.8" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1036.0" cy="1088.8" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1000.4" cy="1096.9" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="981.8" cy="1112.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1022.8" cy="1130.5" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1224.1" cy="637.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1229.5" cy="659.2" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1212.1" cy="619.9" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1213.9" cy="592.4" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1213.9" cy="583.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1215.7" cy="545.4" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1083.2" cy="378.3" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1026.4" cy="344.4" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1027.0" cy="340.0" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="1004.9" cy="297.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="995.0" cy="265.8" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
-<circle cx="985.7" cy="251.1" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/>
+<rect x="1295" y="1120" width="208" height="62" fill="transparent"/></a>
+<a href="/sydney/" class="map-link"><title>Sydney</title><circle cx="1157.7" cy="834.8" r="14" fill="transparent"/><circle cx="1157.7" cy="834.8" r="9" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/blue-mountains/" class="map-link"><title>Blue Mountains</title><circle cx="1130.8" cy="829.4" r="14" fill="transparent"/><circle cx="1130.8" cy="829.4" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/hobart-bruny-mt-field/" class="map-link"><title>Hobart</title><circle cx="1041.6" cy="1137.2" r="14" fill="transparent"/><circle cx="1041.6" cy="1137.2" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/hobart-bruny-mt-field/" class="map-link"><title>Bruny Island</title><circle cx="1041.6" cy="1151.3" r="14" fill="transparent"/><circle cx="1041.6" cy="1151.3" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/tasman-peninsula-port-arthur/" class="map-link"><title>Port Arthur</title><circle cx="1057.2" cy="1145.9" r="14" fill="transparent"/><circle cx="1057.2" cy="1145.9" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/freycinet-bay-of-fires/" class="map-link"><title>Freycinet</title><circle cx="1070.1" cy="1111.7" r="14" fill="transparent"/><circle cx="1070.1" cy="1111.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/freycinet-bay-of-fires/" class="map-link"><title>Bay of Fires</title><circle cx="1070.1" cy="1080.8" r="14" fill="transparent"/><circle cx="1070.1" cy="1080.8" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/launceston-cradle-mountain/" class="map-link"><title>Launceston</title><circle cx="1036.0" cy="1088.8" r="14" fill="transparent"/><circle cx="1036.0" cy="1088.8" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/launceston-cradle-mountain/" class="map-link"><title>Cradle Mountain</title><circle cx="1000.4" cy="1096.9" r="14" fill="transparent"/><circle cx="1000.4" cy="1096.9" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/strahan-west-coast/" class="map-link"><title>Strahan</title><circle cx="981.8" cy="1112.7" r="14" fill="transparent"/><circle cx="981.8" cy="1112.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/hobart-bruny-mt-field/" class="map-link"><title>Mt Field</title><circle cx="1022.8" cy="1130.5" r="14" fill="transparent"/><circle cx="1022.8" cy="1130.5" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/gold-coast/" class="map-link"><title>Gold Coast</title><circle cx="1224.1" cy="637.7" r="14" fill="transparent"/><circle cx="1224.1" cy="637.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/byron-bay/" class="map-link"><title>Byron Bay</title><circle cx="1229.5" cy="659.2" r="14" fill="transparent"/><circle cx="1229.5" cy="659.2" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/brisbane/" class="map-link"><title>Brisbane</title><circle cx="1212.1" cy="619.9" r="14" fill="transparent"/><circle cx="1212.1" cy="619.9" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/sunshine-coast-noosa/" class="map-link"><title>Sunshine Coast</title><circle cx="1213.9" cy="592.4" r="14" fill="transparent"/><circle cx="1213.9" cy="592.4" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/sunshine-coast-noosa/" class="map-link"><title>Noosa</title><circle cx="1213.9" cy="583.7" r="14" fill="transparent"/><circle cx="1213.9" cy="583.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/kgari/" class="map-link"><title>K'gari</title><circle cx="1215.7" cy="545.4" r="14" fill="transparent"/><circle cx="1215.7" cy="545.4" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/whitsundays/" class="map-link"><title>Airlie Beach</title><circle cx="1083.2" cy="378.3" r="14" fill="transparent"/><circle cx="1083.2" cy="378.3" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/magnetic-island-mission-beach/" class="map-link"><title>Townsville</title><circle cx="1026.4" cy="344.4" r="14" fill="transparent"/><circle cx="1026.4" cy="344.4" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/magnetic-island-mission-beach/" class="map-link"><title>Magnetic Island</title><circle cx="1027.0" cy="340.0" r="14" fill="transparent"/><circle cx="1027.0" cy="340.0" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/magnetic-island-mission-beach/" class="map-link"><title>Mission Beach</title><circle cx="1004.9" cy="297.7" r="14" fill="transparent"/><circle cx="1004.9" cy="297.7" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/cairns/" class="map-link"><title>Cairns</title><circle cx="995.0" cy="265.8" r="14" fill="transparent"/><circle cx="995.0" cy="265.8" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
+<a href="/port-douglas-daintree/" class="map-link"><title>Port Douglas</title><circle cx="985.7" cy="251.1" r="14" fill="transparent"/><circle cx="985.7" cy="251.1" r="6.5" fill="#fff" stroke="#d0562a" stroke-width="3.5"/></a>
 <rect x="36" y="36" width="560" height="196" rx="14" fill="#fff" opacity=".93"/>
 <text x="64" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="36" fill="#2f4a3a" text-anchor="start" font-weight="bold" >My route, March to June 2026</text>
 <text x="64" y="130" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" fill="#6b675f" text-anchor="start" font-weight="normal" >11 weeks on Australia's east coast and Tasmania</text>
